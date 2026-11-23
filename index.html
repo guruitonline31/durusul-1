@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durusul Lughah al-Arabiyyah Jilid 1 — Lengkap Dars 1–23</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri, Noto Naskh Arabic & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f3e8',
+                            200: '#ede5d2',
+                            300: '#dfd2b5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.25;
+        }
+        .arabic-word {
+            display: inline-block;
+            padding: 2px 7px;
+            margin: 2px 1.5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            border-bottom: 2px dashed rgba(5, 150, 105, 0.35);
+        }
+        .arabic-word:hover, .arabic-word.active-word {
+            background-color: #d1fae5;
+            color: #064e3b;
+            border-bottom-color: #059669;
+            transform: translateY(-1px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans bg-cream-50">
+
+    <!-- ==================== STICKY HEADER & GLOBAL NAVIGATION ==================== -->
+    <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-30 border-b border-emerald-800">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3">
+            <!-- Top Row: Brand & Global Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-amber-400 text-emerald-950 w-10 h-10 rounded-xl flex items-center justify-center font-arabic font-bold text-2xl shadow-inner shrink-0">
+                        د
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-extrabold text-sm sm:text-base tracking-tight leading-tight">Durusul Lughah al-Arabiyyah 1</h1>
+                            <span class="hidden sm:inline-block bg-emerald-800 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-700">Dars 1–23 Lengkap</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-300">Karya Dr. V. Abdur Rahim • Aplikasi Belajar Mandiri</p>
+                    </div>
+                </div>
+
+                <!-- Global Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="btnToggleHarakat" onclick="toggleHarakat()"
+                        class="flex items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-2xs"
+                        title="Matikan harakat vokal/tasykil untuk latihan membaca kitab gundul">
+                        <i data-lucide="eye" id="iconHarakat" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span id="labelHarakat">Harakat: ON</span>
+                    </button>
+
+                    <button id="btnToggleTrans" onclick="toggleTranslation()"
+                        class="flex items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-2xs"
+                        title="Tampilkan atau sembunyikan terjemahan baris">
+                        <i data-lucide="subtitles" id="iconTrans" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span id="labelTrans">Terjemah: ON</span>
+                    </button>
+
+                    <div class="flex items-center gap-1.5 bg-emerald-900/90 border border-emerald-700 px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-300" title="Progres Dars Selesai">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        <span id="progressBadge">0/27</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row: Global Mode Switcher & Search -->
+            <div class="mt-3 pt-2.5 border-t border-emerald-800/80 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                <!-- 3 Mode Utama Aplikasi -->
+                <div class="grid grid-cols-3 gap-1.5 w-full md:w-auto">
+                    <button onclick="switchGlobalMode('lessons')" id="gmode-lessons"
+                        class="gmode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-amber-400 text-emerald-950 shadow-2xs transition">
+                        <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                        <span>Kitab (23 Dars)</span>
+                    </button>
+                    <button onclick="switchGlobalMode('decoder')" id="gmode-decoder"
+                        class="gmode-btn px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 bg-emerald-900 text-emerald-100 hover:bg-emerald-800 border border-emerald-700 transition">
+                        <i data-lucide="languages" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span>Kamus Instruksi Soal</span>
+                    </button>
+                    <button onclick="switchGlobalMode('vocabbank')" id="gmode-vocabbank"
+                        class="gmode-btn px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 bg-emerald-900 text-emerald-100 hover:bg-emerald-800 border border-emerald-700 transition">
+                        <i data-lucide="library" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span>Kamus Mufradat & Jamak</span>
+                    </button>
+                </div>
+
+                <!-- Kolom Pencarian Dars / Topik / Kosakata -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch()"
+                        placeholder="Cari Dars, kaidah, atau kosakata..."
+                        class="w-full bg-emerald-900/90 text-white placeholder-emerald-400 border border-emerald-700 rounded-xl pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-emerald-400 absolute left-2.5 top-2"></i>
+                </div>
+            </div>
+
+            <!-- Third Row: Horizontal Dars Strip (Tampil saat mode Kitab aktif) -->
+            <div id="darsStripWrapper" class="mt-2.5 pt-2 border-t border-emerald-900 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Diisi otomatis via JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT WORKSPACE ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-5 pb-32">
+
+        <!-- Hasil Pencarian Cepat (Muncul jika user mengetik di kotak pencarian atas saat mode lessons) -->
+        <div id="quickSearchResults" class="hidden mb-5 bg-white border-2 border-amber-400 rounded-2xl p-4 shadow-md">
+            <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                    <span>Hasil Pencarian Cepat</span>
+                </h3>
+                <button onclick="clearGlobalSearch()" class="text-xs font-bold text-slate-400 hover:text-slate-700">Tutup</button>
+            </div>
+            <div id="quickSearchList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- ==================== MODE 1: RUANG BELAJAR DARS (1 - 23) ==================== -->
+        <div id="workspace-lessons" class="space-y-5">
+            <!-- Banner Petunjuk Klik-Kata & Tandai Selesai -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950">
+                    <span class="bg-amber-200/80 text-amber-900 p-1.5 rounded-lg shrink-0">
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
+                    </span>
+                    <p><strong>Klik-Kata Analisis:</strong> Ketuk kata Arab mana saja untuk melihat arti, jenis kata, bentuk jamak, dan I'rab Nahwu-nya.</p>
+                </div>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="navigateDars(-1)" id="btnPrevDars" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-cream-300 text-slate-700 hover:bg-cream-100 disabled:opacity-40">
+                        ← Sebelumnya
+                    </button>
+                    <button onclick="navigateDars(1)" id="btnNextDars" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-cream-300 text-slate-700 hover:bg-cream-100 disabled:opacity-40">
+                        Berikutnya →
+                    </button>
+                    <button id="btnMarkComplete" onclick="toggleDarsComplete()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-white border-emerald-300 text-emerald-800 hover:bg-emerald-50">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Tandai Paham</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Header Dars -->
+            <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span id="darsArabBadge" class="bg-emerald-100 text-emerald-950 font-arabic text-base sm:text-lg font-bold px-3 py-0.5 rounded-full">اَلدَّرْسُ الْأَوَّلُ</span>
+                        <span id="darsMetaBadge" class="text-xs font-semibold text-slate-500 bg-cream-100 px-2.5 py-1 rounded-lg">Bagian 1: Dasar Isim Isyarah</span>
+                    </div>
+                    <button onclick="speakFullDars()" class="flex items-center gap-1.5 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl transition border border-emerald-200">
+                        <i data-lucide="volume-2" class="w-4 h-4 text-emerald-700"></i>
+                        <span>Audio Teks Dars</span>
+                    </button>
+                </div>
+                <h2 id="darsTitleIndo" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Dars 1: Kata Tunjuk Dekat Mudzakkar (هَـٰذَا)</h2>
+                <p id="darsSummary" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+
+                <!-- 4 Sub-Tab Utama Per Dars -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-4 border-t border-cream-100">
+                    <button onclick="switchSubTab('matan')" id="subtab-matan"
+                        class="subtab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 bg-emerald-800 text-white shadow-2xs transition">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>1. Teks Bacaan</span>
+                    </button>
+                    <button onclick="switchSubTab('kaidah')" id="subtab-kaidah"
+                        class="subtab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 bg-cream-100 text-slate-700 hover:bg-cream-200 transition">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>2. Kaidah Nahwu</span>
+                    </button>
+                    <button onclick="switchSubTab('tamrinat')" id="subtab-tamrinat"
+                        class="subtab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 bg-cream-100 text-slate-700 hover:bg-cream-200 transition">
+                        <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                        <span>3. Tamrinat Kitab</span>
+                    </button>
+                    <button onclick="switchSubTab('mufradat')" id="subtab-mufradat"
+                        class="subtab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 bg-cream-100 text-slate-700 hover:bg-cream-200 transition">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                        <span>4. Mufradat Baru</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 1: TEKS BACAAN & HIWAR (KITAB ASLI) -->
+            <section id="panel-matan" class="space-y-4">
+                <div id="matanContainer" class="space-y-4"></div>
+            </section>
+
+            <!-- SUB-TAB 2: KAIDAH NAHWU & SHARAF -->
+            <section id="panel-kaidah" class="hidden space-y-4">
+                <div id="kaidahContainer" class="space-y-4"></div>
+                <!-- Tabel Khusus 14 Huruf Qamariyah & 14 Huruf Syamsiyah di Dars 3 -->
+                <div id="qsSpecialContainer" class="hidden bg-white rounded-2xl p-5 border border-cream-200 shadow-2xs">
+                    <h3 class="font-extrabold text-base sm:text-lg text-emerald-950 mb-1">Tabel Lengkap 14 Huruf Qamariyah & 14 Huruf Syamsiyah</h3>
+                    <p class="text-xs text-slate-600 mb-4">Klik kotak mana saja untuk mendengarkan perbedaan bacaan Lam sukun (Qamariyah) dan Lam lebur bertasydid (Syamsiyah).</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="qsGridContent"></div>
+                </div>
+            </section>
+
+            <!-- SUB-TAB 3: TAMRINAT (LATIHAN SESUAI KITAB ASLI) -->
+            <section id="panel-tamrinat" class="hidden space-y-5">
+                <div class="bg-emerald-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Evaluasi Mandiri Dars Ini</span>
+                        <h3 class="font-extrabold text-base sm:text-lg">Skor Tamrinat Anda</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-950 border border-emerald-700 px-4 py-1.5 rounded-xl text-center">
+                            <span id="darsScoreText" class="font-extrabold text-amber-300 text-base">0 / 0</span>
+                        </div>
+                        <button onclick="resetCurrentTamrinat()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs px-3 py-2 rounded-xl transition flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Ulangi</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="tamrinatContainer" class="space-y-5"></div>
+            </section>
+
+            <!-- SUB-TAB 4: MUFRADAT BARU DARS INI + FLASHCARD HAFALAN -->
+            <section id="panel-mufradat" class="hidden space-y-5">
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-100 pb-3 mb-4">
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-emerald-950">اَلْكَلِمَاتُ الْجَدِيدَةُ (Kosakata Baru Dars Ini)</h3>
+                            <p class="text-xs text-slate-500">Klik kartu untuk melihat detail morfologi & mendengarkan pelafalannya, atau aktifkan Mode Hafalan.</p>
+                        </div>
+                        <button onclick="toggleFlashcardMode()" id="btnFlashcardToggle"
+                            class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                            <i data-lucide="brain" class="w-4 h-4"></i>
+                            <span id="labelFlashcard">Mode Uji Hafalan: OFF</span>
+                        </button>
+                    </div>
+                    <div id="mufradatGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== MODE 2: KAMUS INSTRUKSI SOAL (TAMRINAT DECODER) ==================== -->
+        <div id="workspace-decoder" class="hidden space-y-5">
+            <div class="bg-emerald-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block mb-1">Tamrinat Decoder (Dars 1 – 23)</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold">Kamus Lengkap Instruksi Latihan Kitab</h2>
+                <p class="text-xs sm:text-sm text-emerald-100 mt-1.5 leading-relaxed">
+                    Seluruh perintah soal di kitab <em>Durusul Lughah al-Arabiyyah Jilid 1</em> dipecah <strong>kata demi kata</strong> beserta harakat lengkap, transliterasi, jenis kata (Fi'il Amr, Harf Jar, Mudhaf, dll.), dan artinya.
+                </p>
+                <div class="mt-4 relative">
+                    <input type="text" id="decoderSearchInput" onkeyup="renderDecoder()"
+                        placeholder="Cari perintah soal (misal: bacalah, harakat akhir, ubahlah, jamak, hitunglah, tanda)..."
+                        class="w-full bg-emerald-950 text-white placeholder-emerald-400 border border-emerald-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <i data-lucide="search" class="w-4 h-4 text-emerald-400 absolute left-3.5 top-3"></i>
+                </div>
+            </div>
+
+            <div id="decoderListContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- ==================== MODE 3: KAMUS MUFRADAT & JAMAK TAKSIR ==================== -->
+        <div id="workspace-vocabbank" class="hidden space-y-5">
+            <div class="bg-emerald-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block mb-1">Indeks Kosakata Jilid 1</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold">Kamus Mufradat & Jamak Taksir (Dars 1–23)</h2>
+                <p class="text-xs sm:text-sm text-emerald-100 mt-1">Cari kosakata bahasa Arab atau Indonesia, beserta bentuk jamak dan lawan katanya di seluruh kitab.</p>
+                
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-2 relative">
+                        <input type="text" id="vocabBankSearch" onkeyup="renderVocabBank()"
+                            placeholder="Ketik arti Indonesia atau transliterasi (misal: rumah, buku, dokter, tinggi, jamak)..."
+                            class="w-full bg-emerald-950 text-white placeholder-emerald-400 border border-emerald-700 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <i data-lucide="search" class="w-4 h-4 text-emerald-400 absolute left-3.5 top-2.5"></i>
+                    </div>
+                    <select id="vocabBankDarsFilter" onchange="renderVocabBank()"
+                        class="bg-emerald-950 text-white border border-emerald-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <option value="all">Semua Dars (1–23)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                <span id="vocabCountLabel">Menampilkan kosakata...</span>
+                <span>Klik kartu untuk audio & analisis</span>
+            </div>
+
+            <div id="vocabBankGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FLOATING WORD INSPECTOR MODAL (BOTTOM SHEET) ==================== -->
+    <div id="wordInspector" class="hidden fixed bottom-0 inset-x-0 z-40 p-3 sm:p-4 pointer-events-none">
+        <div class="max-w-3xl mx-auto bg-white border-2 border-emerald-700 rounded-2xl shadow-2xl p-4 pointer-events-auto animate-slide-up">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="bg-emerald-50 border border-emerald-200 px-4 py-1.5 rounded-xl text-center shrink-0">
+                        <span id="inspArab" class="arabic-text text-2xl sm:text-3xl font-bold text-emerald-950 block leading-normal">كِتَابٌ</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 id="inspIndo" class="font-extrabold text-base sm:text-lg text-slate-900">Buku</h4>
+                            <button onclick="speakCurrentWord()" class="p-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 rounded-lg transition" title="Dengar Pelafalan">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p id="inspTranslit" class="text-xs font-semibold text-emerald-700 italic">Kitābun</p>
+                    </div>
+                </div>
+                <button onclick="closeWordInspector()" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-cream-100 p-2.5 rounded-xl border border-cream-200">
+                    <span class="text-slate-500 block font-bold mb-0.5">Kedudukan Nahwu & I'rab:</span>
+                    <span id="inspNahwu" class="font-bold text-emerald-950">Khabar (Marfu' Dammah Tanwin)</span>
+                </div>
+                <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                    <span class="text-amber-800 block font-bold mb-0.5">Jenis Kata & Bentuk Sharaf:</span>
+                    <span id="inspMorph" class="font-bold text-amber-950">Mudzakkar • Jamak: كُتُبٌ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DATABASE & APPLICATION ENGINE ==================== -->
+    <script>
+        // =========================================================================
+        // 1. KAMUS INSTRUKSI LATIHAN LENGKAP (TAMRINAT DECODER DARS 1 - 23)
+        // =========================================================================
+        const DECODER_DATA = [
+            {
+                arab: "اِقْرَأْ وَاكْتُبْ",
+                translit: "Iqra' wa uktub",
+                indo: "Bacalah dan tulislah!",
+                darsRef: "Dars 1–23",
+                words: [
+                    { a: "اِقْرَأْ", t: "Iqra'", i: "Bacalah", n: "Fi'il Amr (Kata Perintah)", m: "Dari قَرَأَ - يَقْرَأُ" },
+                    { a: "وَ", t: "wa", i: "dan", n: "Harf 'Athaf", m: "Kata sambung" },
+                    { a: "اكْتُبْ", t: "uktub", i: "tulislah", n: "Fi'il Amr", m: "Dari كَتَبَ - يَكْتُبُ" }
+                ]
+            },
+            {
+                arab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                translit: "Iqra' wa uktub ma'a dhabthi awākhiril-kalimāti",
+                indo: "Bacalah dan tulislah disertai penetapan harakat akhir kata-katanya!",
+                darsRef: "Dars 3–23 (Latihan Inti I'rab)",
+                words: [
+                    { a: "اِقْرَأْ وَاكْتُبْ", t: "Iqra' wa uktub", i: "Bacalah dan tulislah", n: "Fi'il Amr + Athaf", m: "" },
+                    { a: "مَعَ", t: "ma'a", i: "beserta / dengan", n: "Zharaf (Mudhaf)", m: "Mengkasrahkan kata setelahnya" },
+                    { a: "ضَبْطِ", t: "dhabthi", i: "penetapan harakat", n: "Mudhaf Ilaih (Kasrah)", m: "Mashdar dari ضَبَطَ" },
+                    { a: "أَوَاخِرِ", t: "awākhiri", i: "akhir-akhir (huruf terakhir)", n: "Mudhaf Ilaih (Kasrah)", m: "Jamak dari آخِرٌ" },
+                    { a: "الْكَلِمَاتِ", t: "al-kalimāti", i: "kata-kata", n: "Mudhaf Ilaih (Kasrah)", m: "Jamak dari كَلِمَةٌ" }
+                ]
+            },
+            {
+                arab: "أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ",
+                translit: "Ajib 'anil-as'ilatil-ātiyati",
+                indo: "Jawablah pertanyaan-pertanyaan berikut ini!",
+                darsRef: "Dars 4–23",
+                words: [
+                    { a: "أَجِبْ", t: "Ajib", i: "Jawablah", n: "Fi'il Amr", m: "Dari أَجَابَ - يُجِيبُ" },
+                    { a: "عَنِ", t: "'ani", i: "dari / tentang", n: "Harf Jar", m: "Dikasrah karena bertemu الْ" },
+                    { a: "الْأَسْئِلَةِ", t: "al-as'ilati", i: "pertanyaan-pertanyaan", n: "Isim Majrur (Kasrah)", m: "Jamak dari سُؤَالٌ" },
+                    { a: "الْآتِيَةِ", t: "al-ātiyati", i: "yang berikut ini", n: "Na'at (Sifat)", m: "Muannats tunggal karena jamak tak berakal" }
+                ]
+            },
+            {
+                arab: "اِمْلَأِ الْفَرَاغَ فِيمَا يَلِي بِوَضْعِ الْكَلِمَةِ الْمُنَاسِبَةِ",
+                translit: "Imla'il-farāgha fīmā yalī bi-wadh'il-kalimatil-munāsibati",
+                indo: "Isilah tempat yang kosong berikut ini dengan meletakkan kata yang sesuai!",
+                darsRef: "Dars 3–22",
+                words: [
+                    { a: "اِمْلَأِ", t: "Imla'i", i: "Isilah", n: "Fi'il Amr", m: "Dari مَلَأَ - يَمْلَأُ" },
+                    { a: "الْفَرَاغَ", t: "al-farāgha", i: "tempat yang kosong", n: "Maf'ul Bih (Fathah)", m: "Jamak: فَرَاغَاتٌ" },
+                    { a: "فِيمَا يَلِي", t: "fīmā yalī", i: "berikut ini", n: "Ungkapan baku", m: "Secara harfiah: pada apa yang mengikuti" },
+                    { a: "بِوَضْعِ", t: "bi-wadh'i", i: "dengan meletakkan", n: "Jar + Majrur (Mudhaf)", m: "" },
+                    { a: "الْكَلِمَةِ", t: "al-kalimati", i: "kata", n: "Mudhaf Ilaih (Kasrah)", m: "" },
+                    { a: "الْمُنَاسِبَةِ", t: "al-munāsibati", i: "yang sesuai / cocok", n: "Na'at (Kasrah)", m: "" }
+                ]
+            },
+            {
+                arab: "حَوِّلِ الْمُبْتَدَأَ فِي كُلٍّ مِنَ الْجُمَلِ الْآتِيَةِ إِلَى جَمْعٍ",
+                translit: "Hawwilil-mubtada'a fī kullin minal-jumalil-ātiyati ilā jam'in",
+                indo: "Ubahlah Mubtada (subjek) pada setiap kalimat berikut menjadi bentuk Jamak!",
+                darsRef: "Dars 13A, 13B, 13C, 16",
+                words: [
+                    { a: "حَوِّلِ", t: "Hawwili", i: "Ubahlah", n: "Fi'il Amr", m: "Dari حَوَّلَ - يُحَوِّلُ" },
+                    { a: "الْمُبْتَدَأَ", t: "al-mubtada'a", i: "Mubtada (subjek kalimat)", n: "Maf'ul Bih (Fathah)", m: "Istilah Nahwu" },
+                    { a: "فِي كُلٍّ", t: "fī kullin", i: "pada setiap", n: "Jar + Majrur", m: "" },
+                    { a: "مِنَ الْجُمَلِ", t: "minal-jumali", i: "dari kalimat-kalimat", n: "Jar + Majrur", m: "Jamak dari جُمْلَةٌ" },
+                    { a: "الْآتِيَةِ", t: "al-ātiyati", i: "berikut ini", n: "Na'at", m: "" },
+                    { a: "إِلَى جَمْعٍ", t: "ilā jam'in", i: "ke bentuk jamak", n: "Jar + Majrur", m: "Jamak (Plural)" }
+                ]
+            },
+            {
+                arab: "صَحِّحِ الْجُمَلَ الْآتِيَةَ",
+                translit: "Shahhihil-jumalal-ātiyata",
+                indo: "Benarkanlah (koreksilah) kalimat-kalimat berikut ini!",
+                darsRef: "Dars 5, 6, 13, 19",
+                words: [
+                    { a: "صَحِّحِ", t: "Shahhihi", i: "Benarkanlah", n: "Fi'il Amr", m: "Dari صَحَّحَ - يُصَحِّحُ" },
+                    { a: "الْجُمَلَ", t: "al-jumala", i: "kalimat-kalimat", n: "Maf'ul Bih (Fathah)", m: "Jamak dari جُمْلَةٌ" },
+                    { a: "الْآتِيَةَ", t: "al-ātiyata", i: "berikut ini", n: "Na'at (Fathah)", m: "" }
+                ]
+            },
+            {
+                arab: "كَوِّنْ أَسْئِلَةً وَأَجْوِبَةً مِثْلَهُ",
+                translit: "Kawwin as'ilatan wa ajwibatan mitslahu",
+                indo: "Susunlah pertanyaan-pertanyaan dan jawaban-jawaban seperti contohnya!",
+                darsRef: "Dars 5, 6, 10, 18",
+                words: [
+                    { a: "كَوِّنْ", t: "Kawwin", i: "Bentuklah / Susunlah", n: "Fi'il Amr", m: "Dari كَوَّنَ - يُكَوِّنُ" },
+                    { a: "أَسْئِلَةً", t: "as'ilatan", i: "pertanyaan-pertanyaan", n: "Maf'ul Bih (Fathah Tanwin)", m: "Jamak dari سُؤَالٌ" },
+                    { a: "وَأَجْوِبَةً", t: "wa ajwibatan", i: "dan jawaban-jawaban", n: "Athaf", m: "Jamak dari جَوَابٌ" },
+                    { a: "مِثْلَهُ", t: "mitslahu", i: "sepertinya (seperti contoh)", n: "Zharaf + Dhamir", m: "" }
+                ]
+            },
+            {
+                arab: "عُدَّ مِنَ الثَّلَاثَةِ إِلَى الْعَشَرَةِ وَاجْعَلْ كُلًّا مِنَ الْكَلِمَاتِ الْآتِيَةِ مَعْدُودًا لَهَا",
+                translit: "'Udda minats-tsalātsati ilal-'asyarati waj'al kullan minal-kalimātil-ātiyati ma'dūdan lahā",
+                indo: "Hitunglah dari 3 sampai 10 dan jadikan setiap kata berikut sebagai benda yang dihitung (Ma'dud) baginya!",
+                darsRef: "Dars 19 & Dars 20 (Adad Ma'dud)",
+                words: [
+                    { a: "عُدَّ", t: "'Udda", i: "Hitunglah", n: "Fi'il Amr", m: "Dari عَدَّ - يَعُدُّ" },
+                    { a: "مِنَ الثَّلَاثَةِ", t: "minats-tsalātsati", i: "dari tiga", n: "Jar + Majrur", m: "Angka 3" },
+                    { a: "إِلَى الْعَشَرَةِ", t: "ilal-'asyarati", i: "sampai sepuluh", n: "Jar + Majrur", m: "Angka 10" },
+                    { a: "وَاجْعَلْ", t: "waj'al", i: "dan jadikanlah", n: "Athaf + Fi'il Amr", m: "Dari جَعَلَ" },
+                    { a: "مَعْدُودًا", t: "ma'dūdan", i: "benda yang dihitung", n: "Maf'ul Bih Tsani", m: "Istilah Adad Ma'dud" }
+                ]
+            },
+            {
+                arab: "ضَعْ عَلَامَةَ (✓) أَمَامَ الْجُمَلِ الصَّحِيحَةِ وَعَلَامَةَ (✗) أَمَامَ الْجُمَلِ غَيْرِ الصَّحِيحَةِ",
+                translit: "Dha' 'alāmata (✓) amāmal-jumalish-shahīhati wa 'alāmata (✗) amāmal-jumali ghairish-shahīhati",
+                indo: "Berilah tanda (✓) di depan kalimat yang benar dan tanda (✗) di depan kalimat yang tidak benar!",
+                darsRef: "Dars 9B, 13, 16, 20",
+                words: [
+                    { a: "ضَعْ", t: "Dha'", i: "Letakkan / Berilah", n: "Fi'il Amr", m: "" },
+                    { a: "عَلَامَةَ", t: "'alāmata", i: "tanda", n: "Maf'ul Bih (Mudhaf)", m: "" },
+                    { a: "أَمَامَ", t: "amāma", i: "di depan", n: "Zharaf Makan", m: "" },
+                    { a: "الصَّحِيحَةِ", t: "ash-shahīhati", i: "yang benar", n: "Na'at", m: "" },
+                    { a: "غَيْرِ الصَّحِيحَةِ", t: "ghairish-shahīhati", i: "yang tidak benar (salah)", n: "Idhafah negasi", m: "" }
+                ]
+            },
+            {
+                arab: "هَاتِ جَمْعَ الْكَلِمَاتِ الْآتِيَةِ",
+                translit: "Hāti jam'al-kalimātil-ātiyati",
+                indo: "Sebutkanlah bentuk jamak dari kata-kata berikut ini!",
+                darsRef: "Dars 13, 16, 17, 21",
+                words: [
+                    { a: "هَاتِ", t: "Hāti", i: "Berikanlah / Sebutkan", n: "Isim Fi'il Amr", m: "Bermakna أَعْطِ" },
+                    { a: "جَمْعَ", t: "jam'a", i: "bentuk jamak", n: "Maf'ul Bih (Mudhaf)", m: "" },
+                    { a: "الْكَلِمَاتِ الْآتِيَةِ", t: "al-kalimātil-ātiyati", i: "kata-kata berikut", n: "Mudhaf Ilaih + Na'at", m: "" }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. DATA 14 HURUF QAMARIYAH & 14 HURUF SYAMSIYAH (DARS 3)
+        // =========================================================================
+        const QS_DATA = {
+            qamariyah: [
+                { l: "أ", w: "اَلْأَبُ", i: "Ayah" }, { l: "ب", w: "اَلْبَابُ", i: "Pintu" },
+                { l: "ج", w: "اَلْجَنَّةُ", i: "Surga" }, { l: "ح", w: "اَلْحِمَارُ", i: "Keledai" },
+                { l: "خ", w: "اَلْخُبْزُ", i: "Roti" }, { l: "ع", w: "اَلْعَيْنُ", i: "Mata" },
+                { l: "غ", w: "اَلْغَدَاءُ", i: "Makan siang" }, { l: "ف", w: "اَلْفَمُ", i: "Mulut" },
+                { l: "ق", w: "اَلْقَمَرُ", i: "Bulan" }, { l: "ك", w: "اَلْكَلْبُ", i: "Anjing" },
+                { l: "م", w: "اَلْمَاءُ", i: "Air" }, { l: "و", w: "اَلْوَلَدُ", i: "Anak lk." },
+                { l: "هـ", w: "اَلْهَوَاءُ", i: "Udara" }, { l: "ي", w: "اَلْيَدُ", i: "Tangan" }
+            ],
+            syamsiyah: [
+                { l: "ت", w: "اَلتَّاجِرُ", i: "Pedagang" }, { l: "ث", w: "اَلثَّوْبُ", i: "Pakaian" },
+                { l: "د", w: "اَلدِّيكُ", i: "Ayam jantan" }, { l: "ذ", w: "اَلذَّهَبُ", i: "Emas" },
+                { l: "ر", w: "اَلرَّجُلُ", i: "Laki-laki" }, { l: "ز", w: "اَلزَّهْرَةُ", i: "Bunga" },
+                { l: "س", w: "اَلسَّمَكُ", i: "Ikan" }, { l: "ش", w: "اَلشَّمْسُ", i: "Matahari" },
+                { l: "ص", w: "اَلصَّدْرُ", i: "Dada" }, { l: "ض", w: "اَلضَّيْفُ", i: "Tamu" },
+                { l: "ط", w: "اَلطَّالِبُ", i: "Pelajar" }, { l: "ظ", w: "اَلظَّهْرُ", i: "Punggung" },
+                { l: "ل", w: "اَللَّحْمُ", i: "Daging" }, { l: "ن", w: "اَلنَّجْمُ", i: "Bintang" }
+            ]
+        };
+
+        // =========================================================================
+        // 3. DATABASE LENGKAP SELURUH KITAB DURUSUL LUGHAH 1 (DARS 1 - 23 + SUB-DARS)
+        // =========================================================================
+        const ALL_LESSONS = [
+            // --- DARS 1 ---
+            {
+                uid: "1", label: "Dars 1", arabTitle: "اَلدَّرْسُ الْأَوَّلُ",
+                meta: "Isim Isyarah Dekat Mudzakkar",
+                titleIndo: "Dars 1: Kata Tunjuk Dekat Mudzakkar (هَـٰذَا)",
+                summary: "Mengenal kata tunjuk dekat untuk 1 benda/orang mudzakkar (هَـٰذَا), pertanyaan benda (مَا هَـٰذَا؟), pertanyaan konfirmasi (أَهَـٰذَا...؟) dengan jawaban نَعَمْ / لَا, serta pertanyaan khusus manusia (مَنْ هَـٰذَا؟).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 1",
+                        lines: [
+                            { tag: "1", words: [{ a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Isim Isyarah (Mubtada)", m: "Mudzakkar dekat" }, { a: "بَيْتٌ.", t: "baitun.", i: "rumah.", n: "Khabar (Marfu' Dammah)", m: "Jamak: بُيُوتٌ" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "مَسْجِدٌ.", t: "masjidun.", i: "masjid.", n: "Khabar", m: "Jamak: مَسَاجِدُ" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "بَابٌ.", t: "bābun.", i: "pintu.", n: "Khabar", m: "Jamak: أَبْوَابٌ" }] },
+                            { tag: "2", words: [{ a: "مَا", t: "Mā", i: "Apa", n: "Isim Istifham (Tak berakal)", m: "Untuk benda/hewan" }, { a: "هَـٰذَا؟", t: "hādzā?", i: "ini?", n: "Mubtada", m: "" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "كِتَابٌ.", t: "kitābun.", i: "buku.", n: "Khabar", m: "Jamak: كُتُبٌ" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "قَلَمٌ.", t: "qalamun.", i: "pena.", n: "Khabar", m: "Jamak: أَقْلَامٌ" }] },
+                            { tag: "3", words: [{ a: "أَهَـٰذَا", t: "A-hādzā", i: "Apakah ini", n: "Hamzah Istifham + Mubtada", m: "" }, { a: "بَيْتٌ؟", t: "baitun?", i: "rumah?", n: "Khabar", m: "" }, { a: "نَعَمْ،", t: "Na'am,", i: "Ya,", n: "Harf Jawab", m: "" }, { a: "هَـٰذَا", t: "hādzā", i: "ini", n: "Mubtada", m: "" }, { a: "بَيْتٌ.", t: "baitun.", i: "rumah.", n: "Khabar", m: "" }] },
+                            { tag: "4", words: [{ a: "أَهَـٰذَا", t: "A-hādzā", i: "Apakah ini", n: "Istifham", m: "" }, { a: "قَمِيصٌ؟", t: "qamīshun?", i: "kemeja?", n: "Khabar", m: "Jamak: قُمْصَانٌ" }, { a: "لَا،", t: "Lā,", i: "Tidak,", n: "Harf Jawab (Negasi)", m: "" }, { a: "هَـٰذَا", t: "hādzā", i: "ini", n: "Mubtada", m: "" }, { a: "مِنْدِيلٌ.", t: "mindīlun.", i: "sapu tangan.", n: "Khabar", m: "Jamak: مَنَادِيلُ" }] },
+                            { tag: "5", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Isim Istifham (Khusus Berakal)", m: "Untuk manusia" }, { a: "هَـٰذَا؟", t: "hādzā?", i: "ini?", n: "Mubtada", m: "" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "طَبِيبٌ.", t: "thabībun.", i: "dokter.", n: "Khabar", m: "Jamak: أَطِبَّاءُ" }, { a: "وَمَنْ", t: "Wa man", i: "Dan siapa", n: "Athaf + Istifham", m: "" }, { a: "هَـٰذَا؟", t: "hādzā?", i: "ini?", n: "Mubtada", m: "" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "طَالِبٌ.", t: "thālibun.", i: "pelajar.", n: "Khabar", m: "Jamak: طُلَّابٌ" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Isim Isyarah Dekat: هَـٰذَا (Hādzā)", desc: "Digunakan untuk menunjuk 1 benda atau orang berjenis Mudzakkar (maskulin) yang dekat. Dibaca panjang 2 harakat pada huruf Ha.", exampleArab: "هَـٰذَا مِفْتَاحٌ — هَـٰذَا مَكْتَبٌ — هَـٰذَا سَرِيرٌ", exampleIndo: "Ini kunci — Ini meja tulis — Ini ranjang" },
+                    { title: "2. Perbedaan مَا (Apa) dan مَنْ (Siapa)", desc: "Gunakan مَا untuk menanyakan benda mati & hewan (tidak berakal). Gunakan مَنْ khusus untuk manusia (berakal).", exampleArab: "مَا هَـٰذَا؟ هَـٰذَا كَلْبٌ. | مَنْ هَـٰذَا؟ هَـٰذَا رَجُلٌ.", exampleIndo: "Apa ini? Ini anjing. | Siapa ini? Ini laki-laki dewasa." }
+                ],
+                vocab: [
+                    { a: "بَيْتٌ", t: "Baitun", i: "Rumah", m: "Jamak: بُيُوتٌ" }, { a: "مَسْجِدٌ", t: "Masjidun", i: "Masjid", m: "Jamak: مَسَاجِدُ" },
+                    { a: "بَابٌ", t: "Bābun", i: "Pintu", m: "Jamak: أَبْوَابٌ" }, { a: "كِتَابٌ", t: "Kitābun", i: "Buku", m: "Jamak: كُتُبٌ" },
+                    { a: "قَلَمٌ", t: "Qalamun", i: "Pena", m: "Jamak: أَقْلَامٌ" }, { a: "مِفْتَاحٌ", t: "Miftāhun", i: "Kunci", m: "Jamak: مَفَاتِيحُ" },
+                    { a: "مَكْتَبٌ", t: "Maktabun", i: "Meja tulis", m: "Jamak: مَكَاتِبُ" }, { a: "سَرِيرٌ", t: "Sarīrun", i: "Ranjang", m: "Jamak: سُرُرٌ" },
+                    { a: "كُرْسِيٌّ", t: "Kursiyyun", i: "Kursi", m: "Jamak: كَرَاسِيُّ" }, { a: "قَمِيصٌ", t: "Qamīshun", i: "Kemeja", m: "Jamak: قُمْصَانٌ" },
+                    { a: "مِنْدِيلٌ", t: "Mindīlun", i: "Sapu tangan", m: "Jamak: مَنَادِيلُ" }, { a: "طَبِيبٌ", t: "Thabībun", i: "Dokter", m: "Jamak: أَطِبَّاءُ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ (١) — Dhabth Awākhiril Kalimāt",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ", i: "beserta pemberian harakat" }, { a: "أَوَاخِرِ الْكَلِمَاتِ", i: "akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "هَـٰذَا مَكْتَبٌ / هَـٰذَا كُرْسِيٌّ / هَـٰذَا قِطٌّ", promptIndo: "Pilih penulisan harakat akhir yang tepat untuk kata benda setelah هَـٰذَا:", options: ["هَـٰذَا مَكْتَبٌ — هَـٰذَا كُرْسِيٌّ — هَـٰذَا قِطٌّ", "هَـٰذَا مَكْتَبُ — هَـٰذَا كُرْسِيُّ — هَـٰذَا قِطُّ", "هَـٰذَا مَكْتَبٍ — هَـٰذَا كُرْسِيٍّ — هَـٰذَا قِطٍّ", "هَـٰذَا مَكْتَبًا — هَـٰذَا كُرْسِيًّا — هَـٰذَا قِطًّا"], correct: 0, explain: "Khabar Nakirah diakhiri Dammah Tanwin (ـٌ)." }
+                        ]
+                    },
+                    {
+                        num: "تَمْرِينٌ (٢) — Imla'il Farāgh",
+                        instArab: "اِمْلَأِ الْفَرَاغَ فِيمَا يَلِي بِوَضْعِ (مَا) أَوْ (مَنْ)",
+                        instWords: [{ a: "اِمْلَأِ الْفَرَاغَ", i: "Isilah bagian kosong" }, { a: "فِيمَا يَلِي", i: "berikut ini" }, { a: "بِوَضْعِ", i: "dengan meletakkan" }],
+                        questions: [
+                            { promptArab: "١. ....... هَـٰذَا؟ هَـٰذَا تَاجِرٌ. / ٢. ....... هَـٰذَا؟ هَـٰذَا جَمَلٌ.", promptIndo: "Pilih pasangan kata tanya yang tepat secara berurutan:", options: ["مَنْ — مَا", "مَا — مَنْ", "مَنْ — مَنْ", "مَا — مَا"], correct: 0, explain: "تَاجِرٌ (pedagang) adalah manusia (مَنْ), sedangkan جَمَلٌ (unta) adalah hewan (مَا)." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 2 ---
+            {
+                uid: "2", label: "Dars 2", arabTitle: "اَلدَّرْسُ الثَّانِي",
+                meta: "Isim Isyarah Jauh Mudzakkar",
+                titleIndo: "Dars 2: Kata Tunjuk Jauh Mudzakkar (ذَٰلِكَ)",
+                summary: "Menguasai kata tunjuk jarak jauh mudzakkar (ذَٰلِكَ = itu) dan menyambung dua kalimat menggunakan huruf 'Athaf (وَ = dan).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 2",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَا", t: "Mā", i: "Apa", n: "Istifham", m: "" }, { a: "ذَٰلِكَ؟", t: "dzālika?", i: "itu?", n: "Isim Isyarah Jauh (Mubtada)", m: "Mudzakkar jauh" }, { a: "ذَٰلِكَ", t: "Dzālika", i: "Itu", n: "Mubtada", m: "" }, { a: "نَجْمٌ.", t: "najmun.", i: "bintang.", n: "Khabar", m: "Jamak: نُجُومٌ" }] },
+                            { tag: "2", words: [{ a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "حِصَانٌ", t: "hishānun", i: "kuda", n: "Khabar", m: "Jamak: حُصُنٌ" }, { a: "وَذَٰلِكَ", t: "wa dzālika", i: "dan itu", n: "Harf 'Athaf + Mubtada", m: "" }, { a: "حِمَارٌ.", t: "himārun.", i: "keledai.", n: "Khabar", m: "Jamak: حُمُرٌ" }] },
+                            { tag: "3", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham Berakal", m: "" }, { a: "هَـٰذَا", t: "hādzā", i: "ini", n: "Mubtada", m: "" }, { a: "وَمَنْ", t: "wa man", i: "dan siapa", n: "Athaf + Istifham", m: "" }, { a: "ذَٰلِكَ؟", t: "dzālika?", i: "itu?", n: "Mubtada", m: "" }, { a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "مُدَرِّسٌ", t: "mudarrisun", i: "guru", n: "Khabar", m: "" }, { a: "وَذَٰلِكَ", t: "wa dzālika", i: "dan itu", n: "Athaf + Mubtada", m: "" }, { a: "إِمَامٌ.", t: "imāmun.", i: "imam.", n: "Khabar", m: "Jamak: أَئِمَّةٌ" }] },
+                            { tag: "4", words: [{ a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "Mubtada", m: "" }, { a: "سُكَّرٌ", t: "sukkarun", i: "gula", n: "Khabar", m: "" }, { a: "وَذَٰلِكَ", t: "wa dzālika", i: "dan itu", n: "Athaf + Mubtada", m: "" }, { a: "لَبَنٌ.", t: "labanun.", i: "susu.", n: "Khabar", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Kata Tunjuk Jauh Mudzakkar: ذَٰلِكَ (Dzālika)", desc: "Digunakan menunjuk 1 benda/orang mudzakkar yang jauh. Huruf Dzal dibaca panjang 2 harakat.", exampleArab: "ذَٰلِكَ حَجَرٌ وَذَٰلِكَ سُكَّرٌ.", exampleIndo: "Itu batu dan itu gula." }
+                ],
+                vocab: [
+                    { a: "إِمَامٌ", t: "Imāmun", i: "Imam", m: "Jamak: أَئِمَّةٌ" }, { a: "حَجَرٌ", t: "Hajarun", i: "Batu", m: "Jamak: أَحْجَارٌ" },
+                    { a: "سُكَّرٌ", t: "Sukkarun", i: "Gula", m: "Isim Jins" }, { a: "لَبَنٌ", t: "Labanun", i: "Susu", m: "Jamak: أَلْبَانٌ" },
+                    { a: "حِصَانٌ", t: "Hishānun", i: "Kuda", m: "Jamak: حُصُنٌ" }, { a: "حِمَارٌ", t: "Himārun", i: "Keledai", m: "Jamak: حُمُرٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ (١) — Imla'il Farāgh",
+                        instArab: "اِمْلَأِ الْفَرَاغَ فِيمَا يَلِي بِوَضْعِ (ذَٰلِكَ) أَوْ (هَـٰذَا)",
+                        instWords: [{ a: "اِمْلَأِ الْفَرَاغَ", i: "Isilah tempat kosong" }, { a: "بِوَضْعِ", i: "dengan meletakkan" }],
+                        questions: [
+                            { promptArab: "مَا .......؟ ذَٰلِكَ نَجْمٌ.", promptIndo: "Lengkapi kalimat tanya di atas:", options: ["ذَٰلِكَ", "هَـٰذَا", "مَنْ", "مَا"], correct: 0, explain: "Jawabannya menggunakan ذَٰلِكَ, maka pertanyaannya: مَا ذَٰلِكَ؟" }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 3 ---
+            {
+                uid: "3", label: "Dars 3", arabTitle: "اَلدَّرْسُ الثَّالِثُ",
+                meta: "Ma'rifah (الْ) & Qamariyah-Syamsiyah",
+                titleIndo: "Dars 3: Alif-Lam Ma'rifah (الْ) + Huruf Qamariyah & Syamsiyah",
+                summary: "Perubahan kata benda umum/Nakirah bertanwin (قَلَمٌ) menjadi khusus/Ma'rifah tanpa tanwin (اَلْقَلَمُ), kalimat Mubtada-Khabar, serta aturan baca Lam Qamariyah dan Syamsiyah.",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 3",
+                        lines: [
+                            { tag: "1", words: [{ a: "اَلْقَلَمُ", t: "Al-qalamu", i: "Pena itu", n: "Mubtada (Ma'rifah, 1 Dammah)", m: "Asalnya قَلَمٌ" }, { a: "مَكْسُورٌ.", t: "maksūrun.", i: "patah.", n: "Khabar (Nakirah, Tanwin)", m: "" }, { a: "اَلْبَابُ", t: "Al-bābu", i: "Pintu itu", n: "Mubtada", m: "" }, { a: "مَفْتُوحٌ.", t: "maftūhun.", i: "terbuka.", n: "Khabar", m: "" }] },
+                            { tag: "2", words: [{ a: "اَلْوَلَدُ", t: "Al-waladu", i: "Anak laki-laki itu", n: "Mubtada", m: "" }, { a: "جَالِسٌ", t: "jālisun", i: "duduk", n: "Khabar", m: "Lawan: وَاقِفٌ" }, { a: "وَالْمُدَرِّسُ", t: "wal-mudarrisu", i: "dan guru itu", n: "Athaf + Mubtada", m: "" }, { a: "وَاقِفٌ.", t: "wāqifun.", i: "berdiri.", n: "Khabar", m: "" }] },
+                            { tag: "3", words: [{ a: "اَلْحَجَرُ", t: "Al-hajaru", i: "Batu itu", n: "Mubtada", m: "" }, { a: "ثَقِيلٌ", t: "tsaqīlun", i: "berat", n: "Khabar", m: "" }, { a: "وَالْوَرَقُ", t: "wal-waraqu", i: "dan kertas itu", n: "Mubtada", m: "" }, { a: "خَفِيفٌ.", t: "khafīfun.", i: "ringan.", n: "Khabar", m: "" }] },
+                            { tag: "Syamsiyah", words: [{ a: "اَلنَّجْمُ", t: "An-najmu", i: "Bintang itu", n: "Mubtada (Nun Syamsiyah)", m: "Lam tidak dibaca" }, { a: "بَعِيدٌ.", t: "ba'īdun.", i: "jauh.", n: "Khabar", m: "" }, { a: "اَلتُّفَّاحُ", t: "At-tuffāhu", i: "Apel itu", n: "Mubtada (Ta Syamsiyah)", m: "" }, { a: "لَذِيذٌ.", t: "ladzīdzun.", i: "lezat.", n: "Khabar", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. الْ dan Tanwin Tidak Pernah Bertemu", desc: "Jika awalan الْ masuk ke kata benda bertanwin, tanwin wajib dihapus menjadi satu dammah: بَيْتٌ ➔ اَلْبَيْتُ.", exampleArab: "اَلْمَاءُ بَارِدٌ وَاللَّبَنُ حَارٌّ.", exampleIndo: "Air itu dingin dan susu itu panas." },
+                    { title: "2. Huruf Qamariyah vs Syamsiyah", desc: "Huruf Qamariyah (14 huruf): Lam dibaca sukun jelas (اَلْقَمَرُ). Huruf Syamsiyah (14 huruf): Lam melebur ke huruf berikutnya yang bertasydid (اَلشَّمْسُ = Asy-syamsu).", exampleArab: "اَلْبَيْتُ (Qamariyah)  vs  اَلرَّجُلُ (Syamsiyah)", exampleIndo: "Rumah itu vs Laki-laki itu" }
+                ],
+                vocab: [
+                    { a: "مَكْسُورٌ", t: "Maksūrun", i: "Patah", m: "Sifat" }, { a: "مَفْتُوحٌ", t: "Maftūhun", i: "Terbuka", m: "Lawan: مُغْلَقٌ" },
+                    { a: "جَالِسٌ", t: "Jālisun", i: "Duduk", m: "Lawan: وَاقِفٌ" }, { a: "وَاقِفٌ", t: "Wāqifun", i: "Berdiri", m: "Lawan: جَالِسٌ" },
+                    { a: "جَدِيدٌ", t: "Jadīdun", i: "Baru", m: "Lawan: قَدِيمٌ" }, { a: "قَدِيمٌ", t: "Qadīmun", i: "Lama/Usang", m: "Lawan: جَدِيدٌ" },
+                    { a: "نَظِيفٌ", t: "Nazhīfun", i: "Bersih", m: "Lawan: وَسِخٌ" }, { a: "وَسِخٌ", t: "Wasikhun", i: "Kotor", m: "Lawan: نَظِيفٌ" },
+                    { a: "بَارِدٌ", t: "Bāridun", i: "Dingin", m: "Lawan: حَارٌّ" }, { a: "حَارٌّ", t: "Hārrun", i: "Panas", m: "Lawan: بَارِدٌ" },
+                    { a: "ثَقِيلٌ", t: "Tsaqīlun", i: "Berat", m: "Lawan: خَفِيفٌ" }, { a: "خَفِيفٌ", t: "Khafīfun", i: "Ringan", m: "Lawan: ثَقِيلٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ (١) — Dhabth Awākhiril Kalimāt",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ", i: "beserta harakat akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "مَسْجِد / اَلْمَسْجِد / اَلْمَاء / مَاء", promptIndo: "Pilih harakat akhir yang tepat:", options: ["مَسْجِدٌ — اَلْمَسْجِدُ — اَلْمَاءُ — مَاءٌ", "مَسْجِدُ — اَلْمَسْجِدٌ — اَلْمَاءٌ — مَاءُ", "مَسْجِدٍ — اَلْمَسْجِدِ — اَلْمَاءِ — مَاءٍ", "مَسْجِدٌ — اَلْمَسْجِدٌ — اَلْمَاءُ — مَاءُ"], correct: 0, explain: "Kata tanpa الْ memakai tanwin, sedangkan kata ber-الْ memakai 1 dammah." }
+                        ]
+                    },
+                    {
+                        num: "تَمْرِينٌ (٢) — Huruf Syamsiyah & Qamariyah",
+                        instArab: "أَدْخِلْ (الْ) عَلَى الْكَلِمَاتِ الْآتِيَةِ",
+                        instWords: [{ a: "أَدْخِلْ", i: "Masukkanlah" }, { a: "عَلَى الْكَلِمَاتِ الْآتِيَةِ", i: "pada kata-kata berikut" }],
+                        questions: [
+                            { promptArab: "Kata: نَجْمٌ + الْ = .......", promptIndo: "Bagaimana penulisan dan bacaan yang benar setelah masuk الْ?", options: ["اَلنَّجْمُ (Syamsiyah - An-najmu)", "اَلْنَجْمٌ (Qamariyah)", "اَلنَّجْمٌ (Bertanwin)", "نَجْمُ (Tanpa Al)"], correct: 0, explain: "Huruf Nun adalah Syamsiyah sehingga bertasydid dan tanwinnya hilang: اَلنَّجْمُ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 4 ---
+            {
+                uid: "4", label: "Dars 4", arabTitle: "اَلدَّرْسُ الرَّابِعُ",
+                meta: "Huruf Jar (فِي، عَلَى) & هُوَ / هِيَ",
+                titleIndo: "Dars 4: Huruf Jar (فِي، عَلَى) & Kata Ganti هُوَ / هِيَ",
+                summary: "Menguasai hukum Huruf Jar yang mengkasrahkan akhir kata benda setelahnya (فِي الْبَيْتِ), serta perbedaan nama laki-laki (bertanwin) dan nama perempuan (tanpa tanwin).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 4",
+                        lines: [
+                            { tag: "1", words: [{ a: "أَيْنَ", t: "Aina", i: "Di mana", n: "Isim Istifham Tempat", m: "" }, { a: "مُحَمَّدٌ؟", t: "Muhammadun?", i: "Muhammad?", n: "Mubtada Mu'akhkhar", m: "Nama lk. bertanwin" }, { a: "هُوَ", t: "Huwa", i: "Dia (lk.)", n: "Dhamir Munfashil (Mubtada)", m: "" }, { a: "فِي الْغُرْفَةِ.", t: "fil-ghurfati.", i: "di dalam kamar.", n: "Harf Jar + Isim Majrur (Kasrah)", m: "" }] },
+                            { tag: "2", words: [{ a: "وَأَيْنَ", t: "Wa aina", i: "Dan di mana", n: "Athaf + Istifham", m: "" }, { a: "آمِنَةُ؟", t: "Āminatu?", i: "Aminah?", n: "Mubtada (Mamnu' minash-Sharf)", m: "Nama pr. TANPA tanwin" }, { a: "هِيَ", t: "Hiya", i: "Dia (pr.)", n: "Dhamir Munfashil", m: "" }, { a: "فِي الْمَطْبَخِ.", t: "fil-mathbakhi.", i: "di dalam dapur.", n: "Jar + Majrur (Kasrah)", m: "" }] },
+                            { tag: "3", words: [{ a: "أَيْنَ السَّاعَةُ؟", t: "Ainas-sā'atu?", i: "Di mana jam tangan itu?", n: "Muannats (ada ة)", m: "" }, { a: "هِيَ", t: "Hiya", i: "Ia (jam = pr.)", n: "Dhamir Muannats", m: "" }, { a: "عَلَى السَّرِيرِ.", t: "'alas-sarīri.", i: "di atas ranjang.", n: "Jar + Majrur (Kasrah)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Efek Huruf Jar (فِي / عَلَى)", desc: "Kata benda setelah فِي (di dalam) dan عَلَى (di atas) wajib berharakat akhir KASRAH (Majrur).", exampleArab: "اَلْمَكْتَبُ ➔ عَلَى الْمَكْتَبِ", exampleIndo: "Meja ➔ Di atas meja" },
+                    { title: "2. Nama Laki-laki vs Nama Perempuan", desc: "Nama laki-laki bertanwin (خَالِدٌ، حَامِدٌ). Nama perempuan dilarang bertanwin (فَاطِمَةُ، زَيْنَبُ).", exampleArab: "مُحَمَّدٌ — عَمَّارٌ  vs  آمِنَةُ — مَرْيَمُ", exampleIndo: "Nama laki-laki vs Nama perempuan" }
+                ],
+                vocab: [
+                    { a: "فِي", t: "Fī", i: "Di / Di dalam", m: "Harf Jar" }, { a: "عَلَى", t: "'Alā", i: "Di atas", m: "Harf Jar" },
+                    { a: "اَلْغُرْفَةُ", t: "Al-ghurfatu", i: "Kamar", m: "Jamak: غُرَفٌ" }, { a: "اَلْحَمَّامُ", t: "Al-hammāmu", i: "Kamar mandi", m: "Jamak: حَمَّامَاتٌ" },
+                    { a: "اَلْمَطْبَخُ", t: "Al-mathbakhu", i: "Dapur", m: "Jamak: مَطَابِخُ" }, { a: "اَلسَّاعَةُ", t: "As-sā'atu", i: "Jam tangan / Jam", m: "Muannats" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ (١) — Dhabth Awākhiril Kalimāt",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ", i: "beserta harakat akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "مُحَمَّد / آمِنَة / فِي الْحَمَّام / عَلَى الْمَكْتَب", promptIndo: "Pilih harakat akhir yang tepat:", options: ["مُحَمَّدٌ — آمِنَةُ — فِي الْحَمَّامِ — عَلَى الْمَكْتَبِ", "مُحَمَّدٌ — آمِنَةٌ — فِي الْحَمَّامُ — عَلَى الْمَكْتَبُ", "مُحَمَّدُ — آمِنَةُ — فِي الْحَمَّامِ — عَلَى الْمَكْتَبِ", "مُحَمَّدٍ — آمِنَةِ — فِي الْحَمَّامِ — عَلَى الْمَكْتَبِ"], correct: 0, explain: "Nama lk. tanwin, nama pr. tanpa tanwin, dan isim setelah huruf Jar wajib kasrah." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 4A ---
+            {
+                uid: "4A", label: "Dars 4A", arabTitle: "اَلدَّرْسُ الرَّابِعُ (أ)",
+                meta: "Huruf Jar (مِنْ، إِلَى) & Fi'il Madhi Dasar",
+                titleIndo: "Dars 4A: Percakapan مِنْ (Dari), إِلَى (Ke), & Fi'il Madhi (خَرَجَ / ذَهَبَ)",
+                summary: "Lanjutan Dars 4 mengenai asal negara menggunakan مِنْ (dari), tujuan menggunakan إِلَى (ke), dan pengenalan kata kerja lampau dasar (خَرَجَ = telah keluar, ذَهَبَ = telah pergi).",
+                sections: [
+                    {
+                        title: "Hiwar Dars 4A — Asal Negara & Tujuan",
+                        lines: [
+                            { tag: "Dialog 1", words: [{ a: "مِنْ أَيْنَ", t: "Min aina", i: "Dari mana", n: "Jar + Istifham", m: "" }, { a: "أَنْتَ؟", t: "anta?", i: "kamu (lk.)?", n: "Dhamir Mukhathab", m: "" }, { a: "أَنَا", t: "Anā", i: "Saya", n: "Dhamir Mutakallim", m: "" }, { a: "مِنَ الْيَابَانِ.", t: "minal-Yābāni.", i: "dari Jepang.", n: "Jar + Majrur (Kasrah)", m: "" }] },
+                            { tag: "Dialog 2", words: [{ a: "وَمِنْ أَيْنَ", t: "Wa min aina", i: "Dan dari mana", n: "", m: "" }, { a: "عَمَّارٌ؟", t: "'Ammārun?", i: "Ammar?", n: "", m: "" }, { a: "هُوَ", t: "Huwa", i: "Dia", n: "", m: "" }, { a: "مِنَ الصِّينِ.", t: "minash-Shīni.", i: "dari Cina.", n: "Jar + Majrur", m: "" }] },
+                            { tag: "Dialog 3", words: [{ a: "أَيْنَ", t: "Ke mana", i: "Ke mana", n: "Istifham", m: "" }, { a: "عَبَّاسٌ؟", t: "'Abbāsun?", i: "Abbas?", n: "", m: "" }, { a: "خَرَجَ.", t: "Kharaja.", i: "Dia telah keluar.", n: "Fi'il Madhi", m: "" }, { a: "ذَهَبَ", t: "Dzahaba", i: "Dia telah pergi", n: "Fi'il Madhi", m: "" }, { a: "إِلَى الْمُدِيرِ.", t: "ilal-mudīri.", i: "ke kepala sekolah.", n: "Jar + Majrur (Kasrah)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Huruf Jar مِنْ (Dari) dan إِلَى (Ke)", desc: "Sama seperti فِي dan عَلَى, keduanya membuat kata benda setelahnya berharakat akhir KASRAH. Huruf Nun pada مِنْ difathahkan menjadi مِنَ jika bertemu الْ.", exampleArab: "خَرَجَ الْمُدَرِّسُ مِنَ الْفَصْلِ وَذَهَبَ إِلَى الْمُدِيرِ.", exampleIndo: "Guru itu keluar dari kelas dan pergi ke kepala sekolah." }
+                ],
+                vocab: [
+                    { a: "مِنْ", t: "Min", i: "Dari", m: "Harf Jar" }, { a: "إِلَى", t: "Ilā", i: "Ke / Kepada", m: "Harf Jar" },
+                    { a: "خَرَجَ", t: "Kharaja", i: "Telah keluar", m: "Fi'il Madhi" }, { a: "ذَهَبَ", t: "Dzahaba", i: "Telah pergi", m: "Fi'il Madhi" },
+                    { a: "اَلْيَابَانُ", t: "Al-Yābānu", i: "Jepang", m: "Negara" }, { a: "اَلصِّينُ", t: "Ash-Shīnu", i: "Cina / Tiongkok", m: "Negara" },
+                    { a: "اَلْهِنْدُ", t: "Al-Hindu", i: "India", m: "Negara" }, { a: "اَلْمُدِيرُ", t: "Al-mudīru", i: "Kepala sekolah", m: "Jamak: مُدَرَاءُ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Imla'il Farāgh bi-Harfi Jarrin",
+                        instArab: "ضَعْ فِي الْفَرَاغِ فِيمَا يَلِي حَرْفَ جَرٍّ مُنَاسِبًا (مِنْ، إِلَى، فِي، عَلَى)",
+                        instWords: [{ a: "ضَعْ فِي الْفَرَاغِ", i: "Letakkan pada tempat kosong" }, { a: "حَرْفَ جَرٍّ مُنَاسِبًا", i: "huruf Jar yang sesuai" }],
+                        questions: [
+                            { promptArab: "ذَهَبَ الطَّالِبُ ....... الْجَامِعَةِ.", promptIndo: "Mahasiswa itu telah pergi ke universitas:", options: ["إِلَى", "مِنْ", "فِي", "عَلَى"], correct: 0, explain: "Kata kerja ذَهَبَ (pergi) berpasangan dengan إِلَى (ke)." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 5 ---
+            {
+                uid: "5", label: "Dars 5", arabTitle: "اَلدَّرْسُ الْخَامِسُ",
+                meta: "Idhafah (Mudhaf & Mudhaf Ilaih)",
+                titleIndo: "Dars 5: Sandaran Kepemilikan (Mudhaf & Mudhaf Ilaih) + يَا",
+                summary: "Menguasai susunan kepemilikan dua kata benda (كِتَابُ مُحَمَّدٍ), kata panggil يَا (Munada), Hamzah Washal pada اِبْنٌ / اِسْمٌ, dan Zharaf تَحْتَ (di bawah).",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 5",
+                        lines: [
+                            { tag: "1", words: [{ a: "أَكِتَابُ", t: "A-kitābu", i: "Apakah buku", n: "Istifham + Mudhaf (Tanpa الْ & tanwin)", m: "" }, { a: "مُحَمَّدٍ", t: "Muhammadin", i: "milik Muhammad", n: "Mudhaf Ilaih (Kasrah)", m: "" }, { a: "هَـٰذَا", t: "hādzā", i: "ini", n: "Mubtada", m: "" }, { a: "يَا يَاسِرُ؟", t: "yā Yāsiru?", i: "wahai Yasir?", n: "Harf Nida + Munada (1 Dammah)", m: "" }] },
+                            { tag: "2", words: [{ a: "لَا،", t: "Lā,", i: "Tidak,", n: "", m: "" }, { a: "هَـٰذَا", t: "hādzā", i: "ini", n: "Mubtada", m: "" }, { a: "كِتَابُ", t: "kitābu", i: "buku", n: "Khabar (Mudhaf)", m: "" }, { a: "حَامِدٍ.", t: "Hāmidin.", i: "milik Hamid.", n: "Mudhaf Ilaih (Kasrah)", m: "" }] },
+                            { tag: "3", words: [{ a: "حَقِيبَةُ", t: "Haqībatu", i: "Tas", n: "Mubtada (Mudhaf)", m: "" }, { a: "الْمُدَرِّسِ", t: "al-mudarrisi", i: "guru itu", n: "Mudhaf Ilaih (Kasrah)", m: "" }, { a: "تَحْتَ", t: "tahta", i: "di bawah", n: "Zharaf Makan (Mudhaf)", m: "" }, { a: "الْمَكْتَبِ.", t: "al-maktabi.", i: "meja itu.", n: "Mudhaf Ilaih (Kasrah)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Rumus Mudhaf & Mudhaf Ilaih", desc: "• Kata Ke-1 (Mudhaf): DILARANG memakai الْ dan DILARANG bertanwin.\n• Kata Ke-2 (Mudhaf Ilaih): WAJIB berharakat KASRAH.", exampleArab: "بَابُ الْمَسْجِدِ  |  قَلَمُ حَامِدٍ", exampleIndo: "Pintu masjid itu | Pena Hamid" },
+                    { title: "2. Munada setelah يَا", desc: "Kata benda bertanwin yang dipanggil dengan يَا kehilangan tanwinnya: مُحَمَّدٌ ➔ يَا مُحَمَّدُ.", exampleArab: "يَا عَلِيُّ — يَا أُسْتَاذُ", exampleIndo: "Wahai Ali — Wahai Ustadz" }
+                ],
+                vocab: [
+                    { a: "اَلرَّسُولُ", t: "Ar-rasūlu", i: "Rasul / Utusan", m: "Jamak: رُسُلٌ" }, { a: "اَلِاسْمُ", t: "Al-ismu", i: "Nama", m: "Hamzah Washal" },
+                    { a: "اَلِابْنُ", t: "Al-ibnu", i: "Anak laki-laki", m: "Jamak: أَبْنَاءٌ" }, { a: "اَلْعَمُّ", t: "Al-'ammu", i: "Paman (dari ayah)", m: "Jamak: أَعْمَامٌ" },
+                    { a: "اَلْخَالُ", t: "Al-khālu", i: "Paman (dari ibu)", m: "Jamak: أَخْوَالٌ" }, { a: "تَحْتَ", t: "Tahta", i: "Di bawah", m: "Zharaf Makan" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ (١) — Shahhihil Jumal",
+                        instArab: "صَحِّحِ الْجُمَلَ الْآتِيَةَ",
+                        instWords: [{ a: "صَحِّحِ", i: "Benarkanlah" }, { a: "الْجُمَلَ الْآتِيَةَ", i: "kalimat-kalimat berikut" }],
+                        questions: [
+                            { promptArab: "Kalimat salah: (اَلْقَلَمُ الطَّالِبِ)", promptIndo: "Pilih bentuk Idhafah yang benar:", options: ["قَلَمُ الطَّالِبِ", "اَلْقَلَمُ الطَّالِبُ", "قَلَمٌ الطَّالِبِ", "قَلَمِ الطَّالِبُ"], correct: 0, explain: "Mudhaf tidak boleh ber-الْ: قَلَمُ الطَّالِبِ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 6 ---
+            {
+                uid: "6", label: "Dars 6", arabTitle: "اَلدَّرْسُ السَّادِسُ",
+                meta: "Isim Isyarah Muannats (هَـٰذِهِ) & لِـ",
+                titleIndo: "Dars 6: Kata Tunjuk Dekat Muannats (هَـٰذِهِ) & Kepemilikan (لِـ)",
+                summary: "Mengenal kata tunjuk dekat perempuan/muannats (هَـٰذِهِ), tanda Ta Marbuthah (ـة), anggota tubuh berpasangan (Muannats), dan huruf Jar لِـ (milik).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 6",
+                        lines: [
+                            { tag: "1", words: [{ a: "هَـٰذَا", t: "Hādzā", i: "Ini (lk.)", n: "Mubtada Mudzakkar", m: "" }, { a: "ابْنُ حَامِدٍ", t: "ibnu Hāmidin", i: "anak laki-laki Hamid", n: "Idhafah", m: "" }, { a: "وَهَـٰذِهِ", t: "wa hādzihi", i: "dan ini (pr.)", n: "Mubtada Muannats", m: "" }, { a: "بِنْتُ يَاسِرٍ.", t: "bintu Yāsirin.", i: "anak perempuan Yasir.", n: "Idhafah", m: "" }] },
+                            { tag: "2", words: [{ a: "لِمَنْ", t: "Liman", i: "Milik siapa", n: "Jar (لِـ) + مَنْ", m: "" }, { a: "هَـٰذِهِ السَّيَّارَةُ؟", t: "hādzihis-sayyāratu?", i: "mobil ini?", n: "Muannats", m: "" }, { a: "هَـٰذِهِ", t: "Hādzihi", i: "Ini", n: "Mubtada", m: "" }, { a: "لِلْمُدِيرِ.", t: "lil-mudīri.", i: "milik kepala sekolah.", n: "Jar + Majrur", m: "Alif pada الْ dihapus" }] },
+                            { tag: "3", words: [{ a: "هَـٰذِهِ", t: "Hādzihi", i: "Ini", n: "Muannats", m: "" }, { a: "أُذُنٌ", t: "udzunun", i: "telinga", n: "Berpasangan = Muannats", m: "" }, { a: "وَهَـٰذِهِ", t: "wa hādzihi", i: "dan ini", n: "Muannats", m: "" }, { a: "عَيْنٌ.", t: "'ainun.", i: "mata.", n: "Berpasangan = Muannats", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Ciri Muannats & Anggota Tubuh Berpasangan", desc: "Kata berakhiran ـة (سَاعَةٌ) dan anggota tubuh berpasangan (عَيْنٌ، أُذُنٌ، يَدٌ، رِجْلٌ) dihukumi Muannats sehingga memakai هَـٰذِهِ.", exampleArab: "هَـٰذِهِ يَدٌ وَهَـٰذَا أَنْفٌ.", exampleIndo: "Ini tangan (pr.) dan ini hidung (lk.)." }
+                ],
+                vocab: [
+                    { a: "هَـٰذِهِ", t: "Hādzihi", i: "Ini (Muannats)", m: "Isim Isyarah" }, { a: "سَيَّارَةٌ", t: "Sayyāratun", i: "Mobil", m: "Jamak: سَيَّارَاتٌ" },
+                    { a: "دَرَّاجَةٌ", t: "Darrājatun", i: "Sepeda", m: "Jamak: دَرَّاجَاتٌ" }, { a: "مِلْعَقَةٌ", t: "Mil'aqatun", i: "Sendok", m: "Jamak: مَلَاعِقُ" },
+                    { a: "عَيْنٌ", t: "'Ainun", i: "Mata", m: "Muannats" }, { a: "أُذُنٌ", t: "Udzunun", i: "Telinga", m: "Muannats" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Hawwil ilal-Mu'annats",
+                        instArab: "حَوِّلِ الْجُمَلَ الْآتِيَةَ كَمَا هُوَ مُوَضَّحٌ فِي الْمِثَالِ",
+                        instWords: [{ a: "حَوِّلِ الْجُمَلَ", i: "Ubahlah kalimat-kalimat" }, { a: "كَمَا هُوَ مُوَضَّحٌ", i: "sebagaimana dijelaskan" }],
+                        questions: [
+                            { promptArab: "اَلْبَابُ مَفْتُوحٌ ➔ اَلنَّافِذَةُ .......", promptIndo: "Ubah predikat menjadi Muannats:", options: ["مَفْتُوحَةٌ", "مَفْتُوحٌ", "مَفْتُوحَةُ", "مَكْسُورٌ"], correct: 0, explain: "اَلنَّافِذَةُ Muannats, maka Khabarnya ditambah ة: مَفْتُوحَةٌ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 7 ---
+            {
+                uid: "7", label: "Dars 7", arabTitle: "اَلدَّرْسُ السَّابِعُ",
+                meta: "Isim Isyarah Jauh Muannats (تِلْكَ)",
+                titleIndo: "Dars 7: Kata Tunjuk Jauh Muannats (تِلْكَ)",
+                summary: "Menguasai kata tunjuk jarak jauh untuk perempuan/muannats (تِلْكَ = itu) dan melengkapi 4 kata tunjuk tunggal dalam bahasa Arab.",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 7",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham", m: "" }, { a: "هَـٰذِهِ", t: "hādzihi", i: "ini (pr.)", n: "Mubtada Dekat", m: "" }, { a: "وَمَنْ", t: "wa man", i: "dan siapa", n: "Athaf + Istifham", m: "" }, { a: "تِلْكَ؟", t: "tilka?", i: "itu (pr.)?", n: "Isim Isyarah Jauh Muannats", m: "" }] },
+                            { tag: "2", words: [{ a: "هَـٰذِهِ", t: "Hādzihi", i: "Ini", n: "Mubtada", m: "" }, { a: "مُمَرِّضَةٌ", t: "mumarridhatun", i: "perawat (pr.)", n: "Khabar Muannats", m: "" }, { a: "وَتِلْكَ", t: "wa tilka", i: "dan itu", n: "Athaf + Mubtada", m: "" }, { a: "طَبِيبَةٌ.", t: "thabībatun.", i: "dokter (pr.).", n: "Khabar Muannats", m: "" }] },
+                            { tag: "3", words: [{ a: "ذَٰلِكَ", t: "Dzālika", i: "Itu (lk.)", n: "Jauh Mudzakkar", m: "" }, { a: "جَمَلٌ", t: "jamalun", i: "unta jantan", n: "Khabar", m: "" }, { a: "وَتِلْكَ", t: "wa tilka", i: "dan itu (pr.)", n: "Jauh Muannats", m: "" }, { a: "نَاقَةٌ.", t: "nāqatun.", i: "unta betina.", n: "Khabar Muannats", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Peta Lengkap 4 Isim Isyarah Tunggal", desc: "• Dekat Mudzakkar: هَـٰذَا | Jauh Mudzakkar: ذَٰلِكَ\n• Dekat Muannats: هَـٰذِهِ | Jauh Muannats: تِلْكَ", exampleArab: "هَـٰذِهِ بَطَّةٌ وَتِلْكَ دَجَاجَةٌ.", exampleIndo: "Ini bebek dan itu ayam betina." }
+                ],
+                vocab: [
+                    { a: "تِلْكَ", t: "Tilka", i: "Itu (Muannats)", m: "Isim Isyarah Jauh" }, { a: "مُمَرِّضَةٌ", t: "Mumarridhatun", i: "Perawat (pr.)", m: "Jamak: مُمَرِّضَاتٌ" },
+                    { a: "حَدِيقَةٌ", t: "Hadīqatun", i: "Taman / Kebun", m: "Jamak: حَدَائِقُ" }, { a: "نَاقَةٌ", t: "Nāqatun", i: "Unta betina", m: "Jantan: جَمَلٌ" },
+                    { a: "بَطَّةٌ", t: "Baththatun", i: "Bebek", m: "Muannats" }, { a: "بَيْضَةٌ", t: "Baidhatun", i: "Telur", m: "Muannats" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Imla'il Farāgh bi-(ذَٰلِكَ) aw (تِلْكَ)",
+                        instArab: "اِمْلَأِ الْفَرَاغَ فِيمَا يَلِي بِوَضْعِ (ذَٰلِكَ) أَوْ (تِلْكَ)",
+                        instWords: [{ a: "اِمْلَأِ الْفَرَاغَ", i: "Isilah tempat kosong" }, { a: "بِوَضْعِ", i: "dengan meletakkan" }],
+                        questions: [
+                            { promptArab: "١. ....... أُمٌّ. / ٢. ....... أَبٌ. / ٣. ....... مِلْعَقَةٌ.", promptIndo: "Pilih urutan kata tunjuk jauh yang benar:", options: ["تِلْكَ — ذَٰلِكَ — تِلْكَ", "ذَٰلِكَ — تِلْكَ — ذَٰلِكَ", "تِلْكَ — تِلْكَ — ذَٰلِكَ", "ذَٰلِكَ — ذَٰلِكَ — تِلْكَ"], correct: 0, explain: "أُمٌّ (ibu) & مِلْعَقَةٌ (sendok) adalah Muannats (تِلْكَ), sedangkan أَبٌ (ayah) Mudzakkar (ذَٰلِكَ)." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 8 ---
+            {
+                uid: "8", label: "Dars 8", arabTitle: "اَلدَّرْسُ الثَّامِنُ",
+                meta: "Badal & Zharaf (أَمَامَ / خَلْفَ)",
+                titleIndo: "Dars 8: Badal setelah Kata Tunjuk (هَـٰذَا الْبَيْتُ) & أَمَامَ / خَلْفَ",
+                summary: "Membedakan 'Ini rumah' (هَـٰذَا بَيْتٌ) dengan 'Rumah ini...' (هَـٰذَا الْبَيْتُ), isim berakhiran Alif (أَمْرِيكَا), serta kata tempat أَمَامَ (di depan) dan خَلْفَ (di belakang).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 8",
+                        lines: [
+                            { tag: "1", words: [{ a: "هَـٰذَا الرَّجُلُ", t: "Hādzar-rajulu", i: "Laki-laki ini", n: "Mubtada + Badal (Ber-الْ)", m: "Butuh Khabar" }, { a: "تَاجِرٌ", t: "tājirun", i: "(adalah) pedagang", n: "Khabar (Tanpa الْ)", m: "" }, { a: "وَذَٰلِكَ الرَّجُلُ", t: "wa dzālikar-rajulu", i: "dan laki-laki itu", n: "Mubtada + Badal", m: "" }, { a: "طَبِيبٌ.", t: "thabībun.", i: "(adalah) dokter.", n: "Khabar", m: "" }] },
+                            { tag: "2", words: [{ a: "جَلَسَ حَامِدٌ", t: "Jalasa Hāmidun", i: "Hamid telah duduk", n: "Fi'il + Fa'il", m: "" }, { a: "خَلْفَ", t: "khalfa", i: "di belakang", n: "Zharaf Makan (Mudhaf)", m: "Lawan: أَمَامَ" }, { a: "مَحْمُودٍ.", t: "Mahmūdin.", i: "Mahmud.", n: "Mudhaf Ilaih (Kasrah)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Perbedaan هَـٰذَا بَيْتٌ vs هَـٰذَا الْبَيْتُ", desc: "• هَـٰذَا بَيْتٌ (tanpa الْ) = Kalimat lengkap: 'Ini adalah rumah'.\n• هَـٰذَا الْبَيْتُ (memakai الْ) = Frasa Badal: 'Rumah ini...' (membutuhkan Khabar setelahnya).", exampleArab: "هَـٰذَا الْبَيْتُ لِلتَّاجِرِ.", exampleIndo: "Rumah ini milik pedagang." }
+                ],
+                vocab: [
+                    { a: "أَمَامَ", t: "Amāma", i: "Di depan", m: "Zharaf Makan" }, { a: "خَلْفَ", t: "Khalfa", i: "Di belakang", m: "Zharaf Makan" },
+                    { a: "اَلسِّكِّينُ", t: "As-sikkīnu", i: "Pisau", m: "Jamak: سَكَاكِينُ" }, { a: "أَلْمَانِيَا", t: "Almāniyā", i: "Jerman", m: "Harakat akhir tetap" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Bedakan Kalimat & Frasa Badal",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ", i: "beserta harakat akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "هَـٰذَا الْكِتَابُ لِمُحَمَّدٍ وَذَٰلِكَ الْكِتَابُ .......", promptIndo: "Buku ini milik Muhammad dan buku itu milik Hamid:", options: ["لِحَامِدٍ", "لِحَامِدٌ", "حَامِدٍ", "لِحَامِدُ"], correct: 0, explain: "Huruf Jar لِـ mengkasrahkan حَامِدٍ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 9A ---
+            {
+                uid: "9A", label: "Dars 9A", arabTitle: "اَلدَّرْسُ التَّاسِعُ (أ)",
+                meta: "Na'at & Man'ut (Kata Sifat)",
+                titleIndo: "Dars 9A: Sifat & Yang Disifati (Na'at & Man'ut) + Wazan فَعْلَانُ",
+                summary: "Menguasai kaidah kata sifat dalam bahasa Arab (Na'at wajib mengikuti Man'ut dalam 4 hal) serta kata sifat berakhiran ـانُ yang tidak bertanwin.",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 9A",
+                        lines: [
+                            { tag: "1", words: [{ a: "عَبَّاسٌ", t: "'Abbāsun", i: "Abbas", n: "Mubtada", m: "" }, { a: "تَاجِرٌ", t: "tājirun", i: "pedagang", n: "Khabar (Man'ut)", m: "Mudzakkar, Nakirah, Marfu'" }, { a: "غَنِيٌّ.", t: "ghaniyyun.", i: "yang kaya.", n: "Na'at (Sifat)", m: "Mengikuti تَاجِرٌ" }] },
+                            { tag: "2", words: [{ a: "اَلْعَرَبِيَّةُ", t: "Al-'arabiyyatu", i: "Bahasa Arab itu", n: "Mubtada", m: "" }, { a: "لُغَةٌ", t: "lughatun", i: "bahasa", n: "Khabar (Man'ut Muannats)", m: "" }, { a: "سَهْلَةٌ.", t: "sahlatun.", i: "yang mudah.", n: "Na'at (Muannats)", m: "Wajib pakai ة" }] },
+                            { tag: "3", words: [{ a: "أَنَا", t: "Anā", i: "Saya", n: "Mubtada", m: "" }, { a: "جَوْعَانُ.", t: "jau'ānu.", i: "lapar.", n: "Khabar (Tanpa tanwin)", m: "Wazan فَعْلَانُ" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Kaidah Na'at & Man'ut", desc: "Kata sifat (Na'at) diletakkan SETELAH benda (Man'ut) dan wajib sama dalam 4 hal: Harakat akhir, Mudzakkar/Muannats, Ma'rifah/Nakirah, dan Jumlah.", exampleArab: "قَلَمٌ جَدِيدٌ  |  اَلْقَلَمُ الْجَدِيدُ  |  سَاعَةٌ جَدِيدَةٌ", exampleIndo: "Pena baru | Pena yang baru itu | Jam baru" },
+                    { title: "2. Kata Sifat Berakhiran (انُ) Tanpa Tanwin", desc: "كَسْلَانُ (malas), جَوْعَانُ (lapar), عَطْشَانُ (haus), غَضْبَانُ (marah), مَلْآنُ (penuh) tidak bertanwin.", exampleArab: "اَلْكُوبُ مَلْآنُ.", exampleIndo: "Gelas itu penuh." }
+                ],
+                vocab: [
+                    { a: "مُجْتَهِدٌ", t: "Mujtahidun", i: "Rajin", m: "Lawan: كَسْلَانُ" }, { a: "كَسْلَانُ", t: "Kaslānu", i: "Malas", m: "Tanpa tanwin" },
+                    { a: "جَوْعَانُ", t: "Jau'ānu", i: "Lapar", m: "Tanpa tanwin" }, { a: "عَطْشَانُ", t: "'Athsyānu", i: "Haus", m: "Tanpa tanwin" },
+                    { a: "سَهْلٌ", t: "Sahlun", i: "Mudah", m: "Lawan: صَعْبٌ" }, { a: "شَهِيرٌ", t: "Syahīrun", i: "Terkenal", m: "Sifat" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Na'at & Man'ut",
+                        instArab: "ضَعْ فِي الْفَرَاغِ نَعْتًا مُنَاسِبًا",
+                        instWords: [{ a: "ضَعْ فِي الْفَرَاغِ", i: "Isilah tempat kosong" }, { a: "نَعْتًا مُنَاسِبًا", i: "kata sifat yang sesuai" }],
+                        questions: [
+                            { promptArab: "اَلْقَاهِرَةُ مَدِينَةٌ .......", promptIndo: "Kairo adalah kota yang besar (مَدِينَةٌ = Muannats Nakirah):", options: ["كَبِيرَةٌ", "كَبِيرٌ", "الْكَبِيرَةُ", "كَبِيرَةٍ"], correct: 0, explain: "Man'ut (مَدِينَةٌ) Muannats & Nakirah, maka Na'at-nya: كَبِيرَةٌ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 9B ---
+            {
+                uid: "9B", label: "Dars 9B", arabTitle: "اَلدَّرْسُ التَّاسِعُ (ب)",
+                meta: "Isim Maushul (الَّذِي) & Na'at Ma'rifah",
+                titleIndo: "Dars 9B: Kata Sambung الَّذِي (Yang) & Na'at Berawalan الْ",
+                summary: "Mengenal kata sambung الَّذِي (yang - tunggal mudzakkar), cara menyifati kata berawalan الْ, serta ungkapan عِنْدَ (di sisi / punya).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 9B",
+                        lines: [
+                            { tag: "1", words: [{ a: "أَيْنَ", t: "Aina", i: "Di mana", n: "Istifham", m: "" }, { a: "الْمُدَرِّسُ", t: "al-mudarrisu", i: "guru", n: "Mubtada (Ma'rifah)", m: "" }, { a: "الْجَدِيدُ؟", t: "al-jadīdu?", i: "yang baru itu?", n: "Na'at (Ma'rifah, Marfu')", m: "" }] },
+                            { tag: "2", words: [{ a: "مَنِ", t: "Mani", i: "Siapa", n: "Istifham", m: "" }, { a: "الْوَلَدُ", t: "al-waladu", i: "anak laki-laki", n: "Mubtada", m: "" }, { a: "الَّذِي", t: "alladzī", i: "yang", n: "Isim Maushul (Sifat Ma'rifah)", m: "Tunggal mudzakkar" }, { a: "خَرَجَ", t: "kharaja", i: "telah keluar", n: "Fi'il Madhi", m: "" }, { a: "الْآنَ", t: "al-āna", i: "sekarang", n: "Zharaf Zaman", m: "" }, { a: "مِنَ الْفَصْلِ؟", t: "minal-fashli?", i: "dari kelas?", n: "Jar + Majrur", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Kata Sambung الَّذِي (Yang)", desc: "Digunakan untuk menghubungkan kata benda tunggal mudzakkar yang Ma'rifah (ber-الْ) dengan keterangan kata kerja setelahnya.", exampleArab: "اَلْكِتَابُ الَّذِي عَلَى الْمَكْتَبِ لِلْمُدَرِّسِ.", exampleIndo: "Buku yang berada di atas meja itu milik guru." }
+                ],
+                vocab: [
+                    { a: "الَّذِي", t: "Alladzī", i: "Yang (Tunggal lk.)", m: "Isim Maushul" }, { a: "اَلْآنَ", t: "Al-āna", i: "Sekarang", m: "Zharaf Zaman" },
+                    { a: "اَلْمَكْتَبَةُ", t: "Al-maktabatu", i: "Perpustakaan", m: "Muannats" }, { a: "اَلْوَزِيرُ", t: "Al-wazīru", i: "Menteri", m: "Jamak: وُزَرَاءُ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Penggunaan الَّذِي & Na'at Ma'rifah",
+                        instArab: "أَكْمِلِ الْجُمَلَ الْآتِيَةَ بِوَضْعِ (الَّذِي) أَوْ نَعْتٍ مُنَاسِبٍ",
+                        instWords: [{ a: "أَكْمِلِ الْجُمَلَ", i: "Lengkapilah kalimat-kalimat" }, { a: "بِوَضْعِ", i: "dengan meletakkan" }],
+                        questions: [
+                            { promptArab: "اَلرَّجُلُ ....... خَرَجَ مِنَ الْمَسْجِدِ تَاجِرٌ.", promptIndo: "Laki-laki yang keluar dari masjid itu adalah pedagang:", options: ["الَّذِي", "الَّتِي", "هَـٰذَا", "مَنْ"], correct: 0, explain: "الرَّجُلُ adalah tunggal mudzakkar, maka menggunakan الَّذِي." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 10 ---
+            {
+                uid: "10", label: "Dars 10", arabTitle: "اَلدَّرْسُ الْعَاشِرُ",
+                meta: "Dhamir Muttashil & أَبُوكَ / أَخُوكَ",
+                titleIndo: "Dars 10: Kata Ganti Milik (ـهُ، ـهَا، ـكَ، ـكِ، ـي) & أَبُوكَ / أَخُوكَ",
+                summary: "Menyambung kata ganti kepemilikan ke kata benda (كِتَابُكَ، كِتَابِي), tambahan huruf Wawu pada أَبُوكَ & أَخُوكَ, serta kata عِنْدَ (mempunyai) dan مَعَ (bersama).",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 10",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَا", t: "Mā", i: "Apa", n: "Istifham", m: "" }, { a: "اسْمُكَ؟", t: "ismuka?", i: "namamu (lk.)?", n: "Mudhaf + كَ", m: "" }, { a: "اسْمِي", t: "Ismī", i: "Namaku", n: "Mudhaf + Ya Mutakallim", m: "" }, { a: "مُحَمَّدٌ.", t: "Muhammadun.", i: "Muhammad.", n: "Khabar", m: "" }] },
+                            { tag: "2", words: [{ a: "أَعِنْدَكَ", t: "A-'indaka", i: "Apakah kamu punya", n: "Istifham + Zharaf + كَ", m: "" }, { a: "قَلَمٌ؟", t: "qalamun?", i: "pena?", n: "Mubtada Mu'akhkhar", m: "" }, { a: "نَعَمْ،", t: "Na'am,", i: "Ya,", n: "", m: "" }, { a: "عِنْدِي", t: "'indī", i: "saya punya", n: "Zharaf + Ya", m: "" }, { a: "قَلَمٌ.", t: "qalamun.", i: "pena.", n: "Mubtada", m: "" }] },
+                            { tag: "3", words: [{ a: "أَيْنَ", t: "Di mana", i: "Di mana", n: "Istifham", m: "" }, { a: "أَبُوكَ؟", t: "abūka?", i: "ayahmu?", n: "Asma'ul Khamsah + كَ", m: "Wawu tambahan" }, { a: "أَبِي", t: "Abī", i: "Ayahku", n: "Mudhaf + Ya", m: "Tanpa Wawu untuk 'saya'" }, { a: "فِي الْكُوَيْتِ.", t: "fil-Kuwaiti.", i: "di Kuwait.", n: "Jar + Majrur", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Lima Kata Ganti Milik Dasar", desc: "• ـهُ (miliknya lk.) | ـهَا (miliknya pr.)\n• ـكَ (milikmu lk.) | ـكِ (milikmu pr.)\n• ـي (milikku - mengkasrahkan huruf sebelumnya)", exampleArab: "بَيْتُهُ — بَيْتُهَا — بَيْتُكَ — بَيْتُكِ — بَيْتِي", exampleIndo: "Rumahnya (lk.) — Rumahnya (pr.) — Rumahmu (lk.) — Rumahmu (pr.) — Rumahku" },
+                    { title: "2. Huruf Wawu pada أَبٌ dan أَخٌ", desc: "Jika disandarkan kepada selain 'saya', muncul Wawu: أَبُوكَ (ayahmu), أَخُوهُ (saudaranya), أَبُو بِلَالٍ (ayah Bilal).", exampleArab: "أَخِي طَالِبٌ وَأَخُوكَ طَبِيبٌ.", exampleIndo: "Saudaraku pelajar dan saudaramu dokter." }
+                ],
+                vocab: [
+                    { a: "عِنْدَ", t: "'Inda", i: "Mempunyai / Di sisi", m: "Zharaf" }, { a: "مَعَ", t: "Ma'a", i: "Bersama", m: "Zharaf" },
+                    { a: "زَمِيلٌ", t: "Zamīlun", i: "Teman sejawat", m: "Jamak: زُمَلَاءُ" }, { a: "وَاحِدٌ", t: "Wāhidun", i: "Satu", m: "Bilangan" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Menyambung Dhamir & أَبُو / أَخُو",
+                        instArab: "أَضِفِ الْأَسْمَاءَ الْآتِيَةَ إِلَى الضَّمَائِرِ",
+                        instWords: [{ a: "أَضِفِ الْأَسْمَاءَ", i: "Sandarkanlah kata-kata benda" }, { a: "إِلَى الضَّمَائِرِ", i: "kepada kata-kata ganti" }],
+                        questions: [
+                            { promptArab: "أَيْنَ ....... يَا عَائِشَةُ؟ (أَخٌ + كِ)", promptIndo: "Di mana saudaramu wahai Aisyah?", options: ["أَخُوكِ", "أَخُوكَ", "أَخِيكِ", "أَخٌ كِ"], correct: 0, explain: "Memakai Wawu dan Dhamir ـكِ: أَخُوكِ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 11 ---
+            {
+                uid: "11", label: "Dars 11", arabTitle: "اَلدَّرْسُ الْحَادِي عَشَرَ",
+                meta: "Bacaan: Rumahku (بَيْتِي) & فِيهِ / فِيهَا",
+                titleIndo: "Dars 11: Bacaan Rumahku (بَيْتِي) & Dhamir setelah Huruf Jar (فِيهِ / فِيهَا)",
+                summary: "Latihan membaca teks paragraf deskriptif pertama tentang rumah, serta aturan perubahan harakat Dhamir ـهُ menjadi ـهِ setelah Kasrah atau Ya sukun (فِيهِ).",
+                sections: [
+                    {
+                        title: "Teks Bacaan Kitab — Dars 11 (بَيْتِي)",
+                        lines: [
+                            { tag: "Paragraf 1", words: [{ a: "هَـٰذَا بَيْتِي.", t: "Hādzā baitī.", i: "Ini rumahku.", n: "", m: "" }, { a: "بَيْتِي", t: "Baitī", i: "Rumahku", n: "", m: "" }, { a: "أَمَامَ الْمَسْجِدِ.", t: "amāmal-masjidi.", i: "di depan masjid.", n: "Zharaf + Mudhaf Ilaih", m: "" }, { a: "بَيْتِي جَمِيلٌ.", t: "Baitī jamīlun.", i: "Rumahku bagus.", n: "", m: "" }, { a: "فِيهِ", t: "Fīhi", i: "Di dalamnya (rumah = lk.)", n: "فِي + هِ", m: "" }, { a: "حَدِيقَةٌ صَغِيرَةٌ.", t: "hadīqatun shaghīratun.", i: "ada taman yang kecil.", n: "Mubtada + Na'at", m: "" }] },
+                            { tag: "Paragraf 2", words: [{ a: "هَـٰذِهِ غُرْفَتِي.", t: "Hādzihi ghurfatī.", i: "Ini kamarku.", n: "Muannats", m: "" }, { a: "فِيهَا", t: "Fīhā", i: "Di dalamnya (kamar = pr.)", n: "فِي + هَا", m: "" }, { a: "نَافِذَةٌ كَبِيرَةٌ.", t: "nāfidzatun kabīratun.", i: "ada jendela besar.", n: "", m: "" }, { a: "أُحِبُّ", t: "Uhibbu", i: "Saya mencintai", n: "Fi'il Mudhari'", m: "" }, { a: "أَبِي وَأُمِّي.", t: "abī wa ummī.", i: "ayahku dan ibuku.", n: "Maf'ul Bih", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. فِيهِ (Di dalamnya lk.) vs فِيهَا (Di dalamnya pr.)", desc: "Dhamir ـهُ dikasrah menjadi ـهِ bila didahului kasrah atau Ya sukun: فِيهِ (di dalam rumah), sedangkan untuk muannats tetap فِيهَا (di dalam kamar).", exampleArab: "اَلْمَسْجِدُ كَبِيرٌ، فِيهِ طُلَّابٌ. | اَلْغُرْفَةُ صَغِيرَةٌ، فِيهَا سَرِيرٌ.", exampleIndo: "Masjid itu besar, di dalamnya ada pelajar. | Kamar itu kecil, di dalamnya ada ranjang." }
+                ],
+                vocab: [
+                    { a: "فِيهِ", t: "Fīhi", i: "Di dalamnya (lk.)", m: "فِي + هِ" }, { a: "فِيهَا", t: "Fīhā", i: "Di dalamnya (pr.)", m: "فِي + هَا" },
+                    { a: "أُحِبُّ", t: "Uhibbu", i: "Saya mencintai / suka", m: "Fi'il Mudhari'" }, { a: "نَافِذَةٌ", t: "Nāfidzatun", i: "Jendela", m: "Jamak: نَوَافِذُ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Penggunaan فِيهِ dan فِيهَا",
+                        instArab: "اِمْلَأِ الْفَرَاغَ بِوَضْعِ (فِيهِ) أَوْ (فِيهَا)",
+                        instWords: [{ a: "اِمْلَأِ الْفَرَاغَ", i: "Isilah tempat kosong" }, { a: "بِوَضْعِ", i: "dengan meletakkan" }],
+                        questions: [
+                            { promptArab: "هَـٰذِهِ حَقِيبَتِي، ....... كُتُبِي.", promptIndo: "Ini tasku, di dalamnya ada buku-bukuku (حَقِيبَةٌ = Muannats):", options: ["فِيهَا", "فِيهِ", "فِيكَ", "فِي"], correct: 0, explain: "حَقِيبَةٌ berakhiran ة (Muannats), maka memakai فِيهَا." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 12 ---
+            {
+                uid: "12", label: "Dars 12", arabTitle: "اَلدَّرْسُ الثَّانِي عَشَرَ",
+                meta: "Percakapan Perempuan (أَنْتِ) & Fi'il Madhi Muannats",
+                titleIndo: "Dars 12: Percakapan Lawan Bicara Perempuan (أَنْتِ) & Ta Ta'nits (ذَهَبَتْ)",
+                summary: "Menguasai percakapan dengan lawan bicara perempuan (أَنْتِ، كَيْفَ حَالُكِ؟، أَيْنَ ذَهَبْتِ؟) dan tanda perempuan pada kata kerja lampau (ذَهَبَتْ، خَرَجَتْ).",
+                sections: [
+                    {
+                        title: "Hiwar Perempuan — Dars 12",
+                        lines: [
+                            { tag: "Dialog 1", words: [{ a: "كَيْفَ حَالُكِ", t: "Kaifa hāluki", i: "Bagaimana kabarmu (pr.)", n: "Mudhaf + كِ", m: "" }, { a: "يَا بِنْتُ؟", t: "yā bintu?", i: "wahai anak perempuan?", n: "Munada", m: "" }, { a: "أَنَا بِخَيْرٍ", t: "Anā bi-khairin", i: "Saya baik-baik saja", n: "", m: "" }, { a: "وَالْحَمْدُ لِلّٰهِ.", t: "wal-hamdu lillāhi.", i: "dan segala puji bagi Allah.", n: "", m: "" }] },
+                            { tag: "Dialog 2", words: [{ a: "أَيْنَ أُمُّكِ؟", t: "Aina ummuki?", i: "Di mana ibumu (pr.)?", n: "", m: "" }, { a: "ذَهَبَتْ", t: "Dzahabat", i: "Dia (pr.) telah pergi", n: "Fi'il Madhi + Ta Ta'nits (تْ)", m: "" }, { a: "إِلَى الْمُسْتَشْفَى.", t: "ilal-mustasyfā.", i: "ke rumah sakit.", n: "Jar + Majrur (Alif Maqshurah)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Tanda Perempuan pada Kata Kerja Lampau: Ta Sukun (تْ)", desc: "Jika pelakunya perempuan, tambahkan تْ di akhir Fi'il Madhi: ذَهَبَ ➔ ذَهَبَتْ. Jika bertemu الْ, sukun dikasrahkan: خَرَجَتِ الطَّالِبَةُ.", exampleArab: "جَلَسَ الْوَلَدُ  |  جَلَسَتِ الْبِنْتُ", exampleIndo: "Anak lk. duduk | Anak pr. duduk" }
+                ],
+                vocab: [
+                    { a: "أَنْتِ", t: "Anti", i: "Kamu (pr.)", m: "Dhamir Mukhathabah" }, { a: "ذَهَبَتْ", t: "Dzahabat", i: "Dia (pr.) telah pergi", m: "Fi'il Madhi" },
+                    { a: "اَلْمُسْتَشْفَى", t: "Al-mustasyfā", i: "Rumah sakit", m: "Alif Maqshurah" }, { a: "اَلْعَمَّةُ", t: "Al-'ammatu", i: "Bibi (saudari ayah)", m: "Jamak: عَمَّاتٌ" },
+                    { a: "اَلْخَالَةُ", t: "Al-khālatu", i: "Bibi (saudari ibu)", m: "Jamak: خَالَاتٌ" }, { a: "اَلَّتِي", t: "Allatī", i: "Yang (Tunggal pr.)", m: "Isim Maushul" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Fi'il Madhi Muannats",
+                        instArab: "أَنِّثِ الْفَاعِلَ فِي الْجُمَلِ الْآتِيَةِ",
+                        instWords: [{ a: "أَنِّثِ الْفَاعِلَ", i: "Jadikan pelakunya perempuan" }, { a: "فِي الْجُمَلِ الْآتِيَةِ", i: "pada kalimat-kalimat berikut" }],
+                        questions: [
+                            { promptArab: "خَرَجَ الْمُدَرِّسُ مِنَ الْفَصْلِ ➔ ....... الْمُدَرِّسَةُ مِنَ الْفَصْلِ.", promptIndo: "Pilih bentuk kata kerja yang benar saat bertemu الْ:", options: ["خَرَجَتِ", "خَرَجَ", "خَرَجْتِ", "خَرَجُوا"], correct: 0, explain: "Ta Sukun (خَرَجَتْ) bertemu sukun الْ dikasrahkan menjadi خَرَجَتِ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 13A ---
+            {
+                uid: "13A", label: "Dars 13A", arabTitle: "اَلدَّرْسُ الثَّالِثَ عَشَرَ (أ)",
+                meta: "Jamak Mudzakkar Berakal (هَـٰؤُلَاءِ / هُمْ)",
+                titleIndo: "Dars 13A: Jamak Laki-laki Berakal (هَـٰؤُلَاءِ، هُمْ، Jamak Taksir & Salim)",
+                summary: "Menguasai kata tunjuk jamak untuk manusia (هَـٰؤُلَاءِ = mereka ini), kata ganti هُمْ (mereka lk.), serta perubahan bentuk tunggal ke jamak untuk manusia.",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 13A",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham", m: "" }, { a: "هَـٰؤُلَاءِ", t: "hā'ulā'i", i: "mereka ini", n: "Isim Isyarah Jamak Berakal", m: "Untuk jamak lk. & pr." }, { a: "الْفِتْيَةُ", t: "al-fityatu", i: "para pemuda", n: "Badal (Jamak dari فَتًى)", m: "" }, { a: "الطِّوَالُ؟", t: "ath-thiwālu?", i: "yang tinggi-tinggi itu?", n: "Na'at Jamak (dari طَوِيلٌ)", m: "" }] },
+                            { tag: "2", words: [{ a: "هُمْ", t: "Hum", i: "Mereka (lk.)", n: "Dhamir Jamak Mudzakkar", m: "" }, { a: "طُلَّابٌ", t: "thullābun", i: "para mahasiswa", n: "Khabar (Jamak dari طَالِبٌ)", m: "" }, { a: "جُدُدٌ.", t: "jududun.", i: "yang baru.", n: "Na'at Jamak (dari جَدِيدٌ)", m: "" }] },
+                            { tag: "3", words: [{ a: "أَهُمْ", t: "A-hum", i: "Apakah mereka", n: "Istifham + Dhamir", m: "" }, { a: "أَصْدِقَاؤُكَ؟", t: "ashdiqā'uka?", i: "teman-temanmu?", n: "Jamak dari صَدِيقٌ + كَ", m: "" }, { a: "نَعَمْ،", t: "Na'am,", i: "Ya,", n: "", m: "" }, { a: "هُمْ", t: "hum", i: "mereka", n: "", m: "" }, { a: "أَصْدِقَائِي.", t: "ashdiqā'ī.", i: "teman-temanku.", n: "", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. هَـٰؤُلَاءِ (Mereka ini) & هُمْ (Mereka lk.)", desc: "هَـٰؤُلَاءِ digunakan untuk menunjuk jamak manusia (berakal) jarak dekat, baik laki-laki maupun perempuan. Kata ganti mereka (lk.) adalah هُمْ.", exampleArab: "هَـٰذَا طَالِبٌ ➔ هَـٰؤُلَاءِ طُلَّابٌ.", exampleIndo: "Ini seorang pelajar ➔ Mereka ini para pelajar." }
+                ],
+                vocab: [
+                    { a: "هَـٰؤُلَاءِ", t: "Hā'ulā'i", i: "Mereka ini (Jamak berakal)", m: "Dekat" }, { a: "هُمْ", t: "Hum", i: "Mereka (lk.)", m: "Dhamir Jamak" },
+                    { a: "طُلَّابٌ", t: "Thullābun", i: "Para pelajar (lk.)", m: "Mufrad: طَالِبٌ" }, { a: "تُجَّارٌ", t: "Tujjārun", i: "Para pedagang", m: "Mufrad: تَاجِرٌ" },
+                    { a: "أَصْدِقَاءُ", t: "Ashdiqā'u", i: "Teman-teman", m: "Mufrad: صَدِيقٌ (Tanpa tanwin)" }, { a: "جُدُدٌ", t: "Jududun", i: "Baru-baru (jamak)", m: "Mufrad: جَدِيدٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Hawwil ilal-Jam'i (Dars 13A)",
+                        instArab: "حَوِّلِ الْمُبْتَدَأَ فِي كُلٍّ مِنَ الْجُمَلِ الْآتِيَةِ إِلَى جَمْعٍ",
+                        instWords: [{ a: "حَوِّلِ الْمُبْتَدَأَ", i: "Ubahlah subjek kalimat" }, { a: "إِلَى جَمْعٍ", i: "ke bentuk jamak" }],
+                        questions: [
+                            { promptArab: "هَـٰذَا طَالِبٌ ➔ .......", promptIndo: "Ubahlah kalimat di atas ke bentuk jamak:", options: ["هَـٰؤُلَاءِ طُلَّابٌ", "هَـٰذِهِ طُلَّابٌ", "هَـٰؤُلَاءِ طَالِبُونَ", "هُمْ طَالِبٌ"], correct: 0, explain: "هَـٰذَا menjadi هَـٰؤُلَاءِ, dan طَالِبٌ menjadi طُلَّابٌ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 13B ---
+            {
+                uid: "13B", label: "Dars 13B", arabTitle: "اَلدَّرْسُ الثَّالِثَ عَشَرَ (ب)",
+                meta: "Jamak Muannats Berakal (هُنَّ / ـاتٌ)",
+                titleIndo: "Dars 13B: Jamak Perempuan Berakal (هَـٰؤُلَاءِ، هُنَّ، & Jamak Muannats Salim ـاتٌ)",
+                summary: "Menguasai bentuk jamak perempuan berakal dengan akhiran ـاتٌ (طَالِبَاتٌ، مُسْلِمَاتٌ), kata ganti mereka perempuan (هُنَّ), dan pola jamak wanita seperti نِسَاءٌ.",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 13B",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham", m: "" }, { a: "هَـٰؤُلَاءِ", t: "hā'ulā'i", i: "mereka ini", n: "Isim Isyarah Jamak", m: "Sama untuk lk. & pr." }, { a: "الْفَتَيَاتُ", t: "al-fatayātu", i: "para pemudi", n: "Jamak dari فَتَاةٌ", m: "" }, { a: "يَا مَرْيَمُ؟", t: "yā Maryamu?", i: "wahai Maryam?", n: "Munada", m: "" }] },
+                            { tag: "2", words: [{ a: "هُنَّ", t: "Hunna", i: "Mereka (pr.)", n: "Dhamir Jamak Muannats", m: "" }, { a: "زَمِيلَاتِي.", t: "zamīlātī.", i: "teman-teman perempuanku.", n: "Jamak dari زَمِيلَةٌ + Ya", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Jamak Muannats Salim (ـاتٌ) & Dhamir هُنَّ", desc: "Kata benda perempuan berakhiran ة diubah menjadi jamak dengan mengganti ة menjadi ا + تٌ: مُسْلِمَةٌ ➔ مُسْلِمَاتٌ. Kata ganti mereka (pr.) adalah هُنَّ.", exampleArab: "هَـٰؤُلَاءِ بَنَاتُ الْمُدَرِّسِ، هُنَّ طَالِبَاتٌ.", exampleIndo: "Mereka ini putri-putri guru, mereka adalah siswi." }
+                ],
+                vocab: [
+                    { a: "هُنَّ", t: "Hunna", i: "Mereka (pr.)", m: "Dhamir Jamak Muannats" }, { a: "طَالِبَاتٌ", t: "Thālibātun", i: "Para siswi", m: "Mufrad: طَالِبَةٌ" },
+                    { a: "بَنَاتٌ", t: "Banātun", i: "Putri-putri / Anak pr.", m: "Mufrad: بِنْتٌ" }, { a: "أَخَوَاتٌ", t: "Akhawātun", i: "Saudari-saudari", m: "Mufrad: أُخْتٌ" },
+                    { a: "أُمَّهَاتٌ", t: "Ummahātun", i: "Ibu-ibu", m: "Mufrad: أُمٌّ" }, { a: "نِسَاءٌ", t: "Nisā'un", i: "Para wanita", m: "Mufrad: اِمْرَأَةٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Jamak Muannats",
+                        instArab: "حَوِّلِ الْمُبْتَدَأَ فِي كُلٍّ مِنَ الْجُمَلِ الْآتِيَةِ إِلَى جَمْعٍ",
+                        instWords: [{ a: "حَوِّلِ الْمُبْتَدَأَ", i: "Ubahlah subjek kalimat" }, { a: "إِلَى جَمْعٍ", i: "ke bentuk jamak" }],
+                        questions: [
+                            { promptArab: "هَـٰذِهِ طَبِيبَةٌ ➔ .......", promptIndo: "Ubahlah ke bentuk jamak perempuan:", options: ["هَـٰؤُلَاءِ طَبِيبَاتٌ", "هَـٰذِهِ طَبِيبَاتٌ", "هُنَّ طَبِيبَةٌ", "هَـٰؤُلَاءِ أَطِبَّاءُ"], correct: 0, explain: "Jamak perempuan berakal memakai هَـٰؤُلَاءِ dan akhiran ـاتٌ: هَـٰؤُلَاءِ طَبِيبَاتٌ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 13C ---
+            {
+                uid: "13C", label: "Dars 13C", arabTitle: "اَلدَّرْسُ الثَّالِثَ عَشَرَ (ج)",
+                meta: "Isim Isyarah Jauh Jamak (أُولَـٰئِكَ)",
+                titleIndo: "Dars 13C: Kata Tunjuk Jauh Jamak Berakal (أُولَـٰئِكَ = Mereka itu)",
+                summary: "Menguasai kata tunjuk jarak jauh untuk jamak manusia (أُولَـٰئِكَ = mereka itu), baik untuk jamak laki-laki maupun jamak perempuan.",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 13C",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham", m: "" }, { a: "أُولَـٰئِكَ", t: "ulā'ika", i: "mereka itu", n: "Isim Isyarah Jauh Jamak", m: "Untuk lk. & pr." }, { a: "الرِّجَالُ", t: "ar-rijālu", i: "para laki-laki", n: "Badal", m: "" }, { a: "الطِّوَالُ؟", t: "ath-thiwālu?", i: "yang tinggi-tinggi itu?", n: "Na'at", m: "" }] },
+                            { tag: "2", words: [{ a: "هُمْ", t: "Hum", i: "Mereka", n: "Dhamir", m: "" }, { a: "أَطِبَّاءُ", t: "athibbā'u", i: "para dokter", n: "Khabar (Tanpa tanwin)", m: "Jamak dari طَبِيبٌ" }, { a: "مِنْ أَمْرِيكَا.", t: "min Amrīkā.", i: "dari Amerika.", n: "Jar + Majrur", m: "" }] },
+                            { tag: "3", words: [{ a: "وَمَنْ", t: "Wa man", i: "Dan siapa", n: "", m: "" }, { a: "أُولَـٰئِكَ", t: "ulā'ika", i: "mereka itu", n: "Jauh Jamak", m: "" }, { a: "النِّسَاءُ؟", t: "an-nisā'u?", i: "para wanita itu?", n: "Badal", m: "" }, { a: "هُنَّ", t: "Hunna", i: "Mereka (pr.)", n: "Dhamir", m: "" }, { a: "أُمَّهَاتُ الطَّالِبَاتِ.", t: "ummahātuth-thālibāti.", i: "ibu-ibu para siswi.", n: "Idhafah", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Peta Lengkap Kata Tunjuk Manusia (Berakal)", desc: "• Tunggal: هَـٰذَا / ذَٰلِكَ (lk.) — هَـٰذِهِ / تِلْكَ (pr.)\n• Jamak: هَـٰؤُلَاءِ (dekat lk./pr.) — أُولَـٰئِكَ (jauh lk./pr.)", exampleArab: "ذَٰلِكَ تَاجِرٌ ➔ أُولَـٰئِكَ تُجَّارٌ.", exampleIndo: "Itu pedagang ➔ Mereka itu para pedagang." }
+                ],
+                vocab: [
+                    { a: "أُولَـٰئِكَ", t: "Ulā'ika", i: "Mereka itu (Jauh jamak)", m: "Berakal lk./pr." }, { a: "أَطِبَّاءُ", t: "Athibbā'u", i: "Para dokter", m: "Mufrad: طَبِيبٌ" },
+                    { a: "حُجَّاجٌ", t: "Hujjājun", i: "Para jamaah haji", m: "Mufrad: حَاجٌّ" }, { a: "ضُيُوفٌ", t: "Dhuyūfun", i: "Para tamu", m: "Mufrad: ضَيْفٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Kata Tunjuk Jauh Jamak (أُولَـٰئِكَ)",
+                        instArab: "أَشِرْ إِلَى الْأَسْمَاءِ الْآتِيَةِ بِاسْمِ إِشَارَةٍ لِلْبَعِيدِ",
+                        instWords: [{ a: "أَشِرْ إِلَى الْأَسْمَاءِ", i: "Tunjuklah kata-kata benda berikut" }, { a: "بِاسْمِ إِشَارَةٍ لِلْبَعِيدِ", i: "dengan kata tunjuk jauh" }],
+                        questions: [
+                            { promptArab: "....... أَخَوَاتُ حَامِدٍ.", promptIndo: "Mereka itu adalah saudari-saudari Hamid:", options: ["أُولَـٰئِكَ", "تِلْكَ", "ذَٰلِكَ", "هَـٰؤُلَاءِ"], correct: 0, explain: "أَخَوَاتُ adalah jamak berakal, kata tunjuk jauhnya: أُولَـٰئِكَ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 14 ---
+            {
+                uid: "14", label: "Dars 14", arabTitle: "اَلدَّرْسُ الرَّابِعَ عَشَرَ",
+                meta: "Dhamir أَنْتُمْ / نَحْنُ & Fi'il Madhi Jamak",
+                titleIndo: "Dars 14: Kalian (أَنْتُمْ), Kami (نَحْنُ), & Kata Kerja Lampau Jamak (ذَهَبْتُمْ / ذَهَبْنَا)",
+                summary: "Menguasai percakapan jamak laki-laki (أَنْتُمْ، بَيْتُكُمْ، ذَهَبْتُمْ) dan kata ganti kami (نَحْنُ، بَيْتُنَا، ذَهَبْنَا) serta sapaan keagamaan.",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 14",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham", m: "" }, { a: "أَنْتُمْ؟", t: "antum?", i: "kalian (lk.)?", n: "Dhamir Mukhathab Jamak", m: "" }, { a: "نَحْنُ", t: "Nahnu", i: "Kami", n: "Dhamir Mutakallim Jamak", m: "" }, { a: "أَبْنَاءُ", t: "abnā'u", i: "putra-putra", n: "Jamak dari اِبْنٌ", m: "" }, { a: "الدُّكْتُورِ مُوسَى.", t: "ad-duktūri Mūsā.", i: "Doktor Musa.", n: "Mudhaf Ilaih", m: "" }] },
+                            { tag: "2", words: [{ a: "أَيْنَ", t: "Ke mana", i: "Ke mana", n: "Istifham", m: "" }, { a: "ذَهَبْتُمْ", t: "dzahabtum", i: "kalian (lk.) pergi", n: "Fi'il Madhi + تُـمْ", m: "" }, { a: "أَمْسِ؟", t: "amsi?", i: "kemarin?", n: "Zharaf Zaman (Mabni Kasrah)", m: "" }, { a: "ذَهَبْنَا", t: "Dzahabnā", i: "Kami telah pergi", n: "Fi'il Madhi + نَا", m: "" }, { a: "إِلَى الْمَلْعَبِ.", t: "ilal-mal'abi.", i: "ke lapangan bermain.", n: "Jar + Majrur", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Perubahan Kata Ganti & Kata Kerja Jamak", desc: "• Kamu (lk.): أَنْتَ / بَيْتُكَ / ذَهَبْتَ ➔ Kalian (lk.): أَنْتُمْ / بَيْتُكُمْ / ذَهَبْتُمْ\n• Saya: أَنَا / بَيْتِي / ذَهَبْتُ ➔ Kami: نَحْنُ / بَيْتُنَا / ذَهَبْنَا", exampleArab: "رَبُّنَا اللّٰهُ وَدِينُنَا الْإِسْلَامُ.", exampleIndo: "Tuhan kami adalah Allah dan agama kami adalah Islam." }
+                ],
+                vocab: [
+                    { a: "أَنْتُمْ", t: "Antum", i: "Kalian (lk.)", m: "Dhamir" }, { a: "نَحْنُ", t: "Nahnu", i: "Kami / Kita", m: "Dhamir" },
+                    { a: "أَمْسِ", t: "Amsi", i: "Kemarin", m: "Selalu kasrah" }, { a: "اَلْمَلْعَبُ", t: "Al-mal'abu", i: "Lapangan bermain", m: "Jamak: مَلَاعِبُ" },
+                    { a: "حَفِيدٌ", t: "Hafīdun", i: "Cucu (lk.)", m: "Jamak: حَفَدَةٌ" }, { a: "كُلِّيَّةٌ", t: "Kulliyyatun", i: "Fakultas", m: "Jamak: كُلِّيَّاتٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Dhamir أَنْتُمْ dan نَحْنُ",
+                        instArab: "أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ",
+                        instWords: [{ a: "أَجِبْ", i: "Jawablah" }, { a: "عَنِ الْأَسْئِلَةِ الْآتِيَةِ", i: "pertanyaan-pertanyaan berikut" }],
+                        questions: [
+                            { promptArab: "أَيْنَ بَيْتُكُمْ يَا إِخْوَانُ؟", promptIndo: "Di mana rumah kalian wahai saudara-saudara? Jawab dengan 'Rumah kami dekat dari masjid':", options: ["بَيْتُنَا قَرِيبٌ مِنَ الْمَسْجِدِ.", "بَيْتُكُمْ قَرِيبٌ مِنَ الْمَسْجِدِ.", "بَيْتِي قَرِيبٌ مِنَ الْمَسْجِدِ.", "بَيْتُهُمْ قَرِيبٌ مِنَ الْمَسْجِدِ."], correct: 0, explain: "Pertanyaan 'rumah kalian' (بَيْتُكُمْ) dijawab dengan 'rumah kami' (بَيْتُنَا)." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 15 ---
+            {
+                uid: "15", label: "Dars 15", arabTitle: "اَلدَّرْسُ الْخَامِسَ عَشَرَ",
+                meta: "Jamak Perempuan (أَنْتُنَّ) & قَبْلَ / بَعْدَ",
+                titleIndo: "Dars 15: Kalian Perempuan (أَنْتُنَّ) & Zharaf Waktu قَبْلَ (Sebelum) / بَعْدَ (Sesudah)",
+                summary: "Menguasai percakapan dengan kelompok perempuan (أَنْتُنَّ، بَيْتُكُنَّ، ذَهَبْتُنَّ) serta kata keterangan waktu قَبْلَ (sebelum) dan بَعْدَ (sesudah).",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 15",
+                        lines: [
+                            { tag: "1", words: [{ a: "مَنْ", t: "Man", i: "Siapa", n: "Istifham", m: "" }, { a: "أَنْتُنَّ", t: "antunna", i: "kalian (pr.)", n: "Dhamir Jamak Muannats", m: "" }, { a: "يَا أَخَوَاتُ؟", t: "yā akhawātu?", i: "wahai saudari-saudari?", n: "Munada", m: "" }, { a: "نَحْنُ", t: "Nahnu", i: "Kami", n: "", m: "" }, { a: "بَنَاتُ الشَّيْخِ عَبَّاسٍ.", t: "banātusy-Syaikhi 'Abbāsin.", i: "putri-putri Syaikh Abbas.", n: "Idhafah", m: "" }] },
+                            { tag: "2", words: [{ a: "مَتَى", t: "Matā", i: "Kapan", n: "Istifham Waktu", m: "" }, { a: "ذَهَبَ أَبُوكُنَّ", t: "dzahaba abūkunna", i: "ayah kalian (pr.) pergi", n: "Mudhaf + كُنَّ", m: "" }, { a: "إِلَى بَغْدَادَ؟", t: "ilā Baghdāda?", i: "ke Baghdad?", n: "Majrur Fathah (Mamnu' minash-Sharf)", m: "" }, { a: "ذَهَبَ", t: "Dia pergi", i: "Dia pergi", n: "", m: "" }, { a: "قَبْلَ أُسْبُوعٍ.", t: "qabla usbū'in.", i: "sebelum sepekan (sepekan lalu).", n: "Zharaf + Mudhaf Ilaih (Kasrah)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Kalian Perempuan (أَنْتُنَّ) & Zharaf قَبْلَ / بَعْدَ", desc: "• أَنْتُنَّ (kalian pr.), بَيْتُكُنَّ (rumah kalian pr.), ذَهَبْتُنَّ (kalian pr. telah pergi).\n• قَبْلَ (sebelum) dan بَعْدَ (sesudah) berposisi sebagai Mudhaf, sehingga kata benda setelahnya wajib Kasrah.", exampleArab: "رَجَعَ أَبِي بَعْدَ الصَّلَاةِ.", exampleIndo: "Ayahku pulang sesudah shalat." }
+                ],
+                vocab: [
+                    { a: "أَنْتُنَّ", t: "Antunna", i: "Kalian (pr.)", m: "Dhamir" }, { a: "مَتَى", t: "Matā", i: "Kapan", m: "Istifham Waktu" },
+                    { a: "قَبْلَ", t: "Qabla", i: "Sebelum", m: "Zharaf Zaman" }, { a: "بَعْدَ", t: "Ba'da", i: "Sesudah", m: "Zharaf Zaman" },
+                    { a: "اَلْأُسْبُوعُ", t: "Al-usbū'u", i: "Pekan / Minggu", m: "Jamak: أَسَابِيعُ" }, { a: "اَلِاخْتِبَارُ", t: "Al-ikhtibāru", i: "Ujian", m: "Jamak: اِخْتِبَارَاتٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — قَبْلَ dan بَعْدَ",
+                        instArab: "اِمْلَأِ الْفَرَاغَ بِوَضْعِ (قَبْلَ) أَوْ (بَعْدَ)",
+                        instWords: [{ a: "اِمْلَأِ الْفَرَاغَ", i: "Isilah tempat kosong" }, { a: "بِوَضْعِ", i: "dengan meletakkan" }],
+                        questions: [
+                            { promptArab: "ذَهَبَ الطُّلَّابُ إِلَى الْمَلْعَبِ ....... الدَّرْسِ.", promptIndo: "Para siswa pergi ke lapangan sesudah pelajaran:", options: ["بَعْدَ", "أَنْتُنَّ", "مَتَى", "فِي"], correct: 0, explain: "بَعْدَ artinya sesudah dan membuat الدَّرْسِ berharakat kasrah." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 16 ---
+            {
+                uid: "16", label: "Dars 16", arabTitle: "اَلدَّرْسُ السَّادِسَ عَشَرَ",
+                meta: "Kaidah Emas: Jamak Tidak Berakal",
+                titleIndo: "Dars 16: Kaidah Jamak Tidak Berakal = Muannats Tunggal (هَـٰذِهِ / هِيَ)",
+                summary: "Menguasai kaidah paling fundamental dalam tata bahasa Arab: Setiap kata benda jamak yang TIDAK BERAKAL (بُيُوتٌ، كُتُبٌ، أَقْلَامٌ) dihukumi seperti 1 Perempuan (Mufrad Muannats).",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 16",
+                        lines: [
+                            { tag: "1", words: [{ a: "لِمَنْ", t: "Liman", i: "Milik siapa", n: "Jar + Istifham", m: "" }, { a: "هَـٰذِهِ", t: "hādzihi", i: "ini", n: "Muannats Tunggal!", m: "Merujuk pada الْأَقْلَامُ" }, { a: "الْأَقْلَامُ", t: "al-aqlāmu", i: "pena-pena", n: "Jamak Tak Berakal", m: "Mufrad: قَلَمٌ" }, { a: "يَا مُحَمَّدُ؟", t: "yā Muhammadu?", i: "wahai Muhammad?", n: "Munada", m: "" }] },
+                            { tag: "2", words: [{ a: "هِيَ", t: "Hiya", i: "Ia (pena-pena itu)", n: "Dhamir Muannats Tunggal!", m: "" }, { a: "لِي", t: "lī", i: "milikku", n: "Jar + Ya", m: "" }, { a: "يَا أُسْتَاذُ.", t: "yā ustādzu.", i: "wahai Ustadz.", n: "Munada", m: "" }] },
+                            { tag: "3", words: [{ a: "هِيَ", t: "Hiya", i: "Ia", n: "Dhamir Muannats Tunggal", m: "" }, { a: "جَمِيلَةٌ", t: "jamīlatun", i: "bagus", n: "Khabar Muannats Tunggal!", m: "Bukan جَمِيلَاتٌ" }, { a: "جِدًّا.", t: "jiddan.", i: "sekali.", n: "", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Kaidah Jamak Ghairu 'Aqil (Tidak Berakal)", desc: "Semua benda jamak tidak berakal (بُيُوتٌ، سَيَّارَاتٌ، أَقْلَامٌ، كُتُبٌ، نُجُومٌ) diperlakukan seperti SATU PEREMPUAN (Mufrad Muannats):\n• Kata tunjuknya: هَـٰذِهِ / تِلْكَ\n• Kata gantinya: هِيَ\n• Kata sifatnya: جَدِيدَةٌ / كَبِيرَةٌ", exampleArab: "هَـٰذِهِ بُيُوتٌ كَبِيرَةٌ وَتِلْكَ نُجُومٌ جَمِيلَةٌ.", exampleIndo: "Ini adalah rumah-rumah yang besar dan itu adalah bintang-bintang yang indah." }
+                ],
+                vocab: [
+                    { a: "نَهْرٌ", t: "Nahrun", i: "Sungai", m: "Jamak: أَنْهَارٌ" }, { a: "بَحْرٌ", t: "Bahrun", i: "Laut", m: "Jamak: بِحَارٌ" },
+                    { a: "فُنْدُقٌ", t: "Funduqun", i: "Hotel", m: "Jamak: فَنَادِقُ" }, { a: "طَائِرَةٌ", t: "Thā'iratun", i: "Pesawat terbang", m: "Jamak: طَائِرَاتٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Jamak Tidak Berakal",
+                        instArab: "حَوِّلِ الْمُبْتَدَأَ فِي كُلٍّ مِنَ الْجُمَلِ الْآتِيَةِ إِلَى جَمْعٍ",
+                        instWords: [{ a: "حَوِّلِ الْمُبْتَدَأَ", i: "Ubahlah subjek kalimat" }, { a: "إِلَى جَمْعٍ", i: "ke bentuk jamak" }],
+                        questions: [
+                            { promptArab: "هَـٰذَا بَيْتٌ جَدِيدٌ ➔ .......", promptIndo: "Ubahlah kalimat di atas ke bentuk jamak (Ingat: بُيُوتٌ tidak berakal!):", options: ["هَـٰذِهِ بُيُوتٌ جَدِيدَةٌ", "هَـٰؤُلَاءِ بُيُوتٌ جُدُدٌ", "هَـٰذَا بُيُوتٌ جَدِيدٌ", "تِلْكَ بَيْتٌ جَدِيدَةٌ"], correct: 0, explain: "بُيُوتٌ adalah jamak tidak berakal, maka wajib memakai هَـٰذِهِ dan sifat جَدِيدَةٌ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 17 ---
+            {
+                uid: "17", label: "Dars 17", arabTitle: "اَلدَّرْسُ السَّابِعَ عَشَرَ",
+                meta: "Latihan Struktur Kalimat & Jamak Taksir",
+                titleIndo: "Dars 17: Struktur Kalimat Kompleks & Pola Jamak Taksir",
+                summary: "Pendalaman susunan Idhafah dengan jamak tidak berakal (أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ) serta latihan penguasaan berbagai pola Jamak Taksir.",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 17",
+                        lines: [
+                            { tag: "1", words: [{ a: "أَبْوَابُ", t: "Abwābu", i: "Pintu-pintu", n: "Mubtada (Mudhaf)", m: "Jamak dari بَابٌ" }, { a: "الْمَسْجِدِ", t: "al-masjidi", i: "masjid itu", n: "Mudhaf Ilaih (Kasrah)", m: "" }, { a: "مَفْتُوحَةٌ.", t: "maftūhatun.", i: "terbuka.", n: "Khabar Muannats Tunggal", m: "Karena أَبْوَابُ jamak tak berakal" }] },
+                            { tag: "2", words: [{ a: "لِمَنْ", t: "Liman", i: "Milik siapa", n: "Jar + Istifham", m: "" }, { a: "هَـٰذِهِ", t: "hādzihi", i: "ini", n: "Muannats Tunggal", m: "" }, { a: "الْبُيُوتُ الْجَدِيدَةُ؟", t: "al-buyūtul-jadīdatu?", i: "rumah-rumah baru ini?", n: "Badal + Na'at", m: "" }, { a: "هِيَ", t: "Hiya", i: "Ia", n: "Dhamir Muannats", m: "" }, { a: "لِمُدِيرِ الشَّرِكَةِ.", t: "li-mudīrisy-syarikati.", i: "milik direktur perusahaan.", n: "Idhafah Majrur", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Predikat (Khabar) bagi Subjek Jamak Benda", desc: "Jika Mubtada berbentuk jamak benda (أَبْوَابُ، نَوَافِذُ، كُتُبٌ), maka Khabar-nya berbentuk tunggal muannats (مَفْتُوحَةٌ، مَكْسُورَةٌ).", exampleArab: "اَلْكُتُبُ الَّتِي عَلَى الْمَكْتَبِ لِلْمُدَرِّسِ.", exampleIndo: "Buku-buku yang di atas meja itu milik guru (Memakai الَّتِي!)." }
+                ],
+                vocab: [
+                    { a: "شَرِكَةٌ", t: "Syarikatun", i: "Perusahaan", m: "Jamak: شَرِكَاتٌ" }, { a: "رَخِيصٌ", t: "Rakhīshun", i: "Murah", m: "Lawan: غَالٍ" },
+                    { a: "حِمَارٌ", t: "Himārun", i: "Keledai", m: "Jamak: حُمُرٌ" }, { a: "قَمِيصٌ", t: "Qamīshun", i: "Kemeja", m: "Jamak: قُمْصَانٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Hāti Jam'al-Kalimāt",
+                        instArab: "هَاتِ جَمْعَ الْكَلِمَاتِ الْآتِيَةِ",
+                        instWords: [{ a: "هَاتِ", i: "Sebutkanlah" }, { a: "جَمْعَ الْكَلِمَاتِ الْآتِيَةِ", i: "bentuk jamak kata-kata berikut" }],
+                        questions: [
+                            { promptArab: "Apa bentuk jamak dari: (بَابٌ — نَافِذَةٌ — قَمِيصٌ)?", promptIndo: "Pilih urutan bentuk jamak yang benar:", options: ["أَبْوَابٌ — نَوَافِذُ — قُمْصَانٌ", "بَابَاتٌ — نَافِذَاتٌ — قَمِيصَاتٌ", "بُيُوتٌ — نُجُومٌ — أَقْلَامٌ", "أَبْوَابُ — نَوَافِذٌ — قُمْصَانُ"], correct: 0, explain: "Jamak Taksirnya adalah أَبْوَابٌ (pintu-pintu), نَوَافِذُ (jendela-jendela, tanpa tanwin), dan قُمْصَانٌ (kemeja-kemeja)." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 18 ---
+            {
+                uid: "18", label: "Dars 18", arabTitle: "اَلدَّرْسُ الثَّامِنَ عَشَرَ",
+                meta: "Mutsanna (Dual: ـَانِ) & كَمْ (Berapa)",
+                titleIndo: "Dars 18: Bentuk Ganda / Mutsanna (ـَانِ) & Kata Tanya كَمْ (Berapa)",
+                summary: "Menguasai pembentukan kata benda berjumlah DUA (Mutsanna) dengan tambahan ـَانِ, serta aturan kata tanya كَمْ (Berapa) yang diikuti isim tunggal berharakat Fathah Tanwin!",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 18",
+                        lines: [
+                            { tag: "1", words: [{ a: "كَمْ", t: "Kam", i: "Berapa", n: "Istifham Bilangan", m: "Diikuti tunggal manshub (an)" }, { a: "أَخًا", t: "akhan", i: "saudara laki-laki", n: "Tamyiz (Tunggal Fathah Tanwin)", m: "Bukan jamak!" }, { a: "لَكَ", t: "laka", i: "kamu punya", n: "Jar + كَ", m: "" }, { a: "يَا مُحَمَّدُ؟", t: "yā Muhammadu?", i: "wahai Muhammad?", n: "Munada", m: "" }] },
+                            { tag: "2", words: [{ a: "لِي", t: "Lī", i: "Saya punya", n: "Jar + Ya", m: "" }, { a: "أَخٌ وَاحِدٌ.", t: "akhun wāhidun.", i: "satu saudara laki-laki.", n: "Mubtada + Na'at", m: "" }, { a: "وَلِي", t: "Wa lī", i: "Dan saya punya", n: "", m: "" }, { a: "أُخْتَانِ.", t: "ukhtāni.", i: "dua saudari perempuan.", n: "Mutsanna (Dual: + انِ)", m: "Dari أُخْتٌ + انِ" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Rumus Mutsanna (Jumlah Dua): Tambahkan ـَانِ", desc: "Tambahkan ا + نِ di akhir kata tunggal: كِتَابٌ ➔ كِتَابَانِ (2 buku). Jika diakhiri ة, buka menjadi ت: سَيَّارَةٌ ➔ سَيَّارَتَانِ (2 mobil).", exampleArab: "فِي السَّنَةِ عِيدَانِ. — لِلدَّرَّاجَةِ عَجَلَتَانِ.", exampleIndo: "Dalam setahun ada 2 hari raya. — Sepeda memiliki 2 roda." },
+                    { title: "2. Aturan Kata Tanya كَمْ (Berapa)", desc: "Kata benda setelah كَمْ wajib berbentuk TUNGGAL (Mufrad) dan berharakat FATHAH TANWIN (Manshub).", exampleArab: "كَمْ كِتَابًا عِنْدَكَ؟ (Bukan كَمْ كُتُبٌ!)", exampleIndo: "Berapa buku yang kamu punya?" }
+                ],
+                vocab: [
+                    { a: "عَجَلَةٌ", t: "'Ajalatun", i: "Roda", m: "Dual: عَجَلَتَانِ" }, { a: "عِيدٌ", t: "'Īdun", i: "Hari raya", m: "Dual: عِيدَانِ" },
+                    { a: "رَكْعَةٌ", t: "Rak'atun", i: "Rakaat", m: "Dual: رَكْعَتَانِ" }, { a: "مِسْطَرَةٌ", t: "Mistharatun", i: "Penggaris", m: "Dual: مِسْطَرَتَانِ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Kaedah كَمْ & Mutsanna",
+                        instArab: "أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ مُسْتَعْمِلًا الْمُثَنَّى",
+                        instWords: [{ a: "أَجِبْ", i: "Jawablah" }, { a: "مُسْتَعْمِلًا الْمُثَنَّى", i: "dengan menggunakan bentuk ganda (2)" }],
+                        questions: [
+                            { promptArab: "كَمْ ....... فِي السَّنَةِ؟ (يَوْمٌ / عِيدٌ)", promptIndo: "Berapa hari raya dalam setahun? Pilih penulisan yang benar setelah كَمْ:", options: ["عِيدًا", "عِيدَانِ", "أَعْيَادٌ", "عِيدٌ"], correct: 0, explain: "Setelah كَمْ wajib tunggal berharakat fathah tanwin: كَمْ عِيدًا فِي السَّنَةِ؟" }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 19 ---
+            {
+                uid: "19", label: "Dars 19", arabTitle: "اَلدَّرْسُ التَّاسِعَ عَشَرَ",
+                meta: "'Adad & Ma'dud (3–10) Mudzakkar",
+                titleIndo: "Dars 19: Bilangan 3–10 untuk Benda Mudzakkar ('Adad & Ma'dud)",
+                summary: "Menguasai kaidah berhitung 3 sampai 10 apabila benda yang dihitung berjenis Mudzakkar: Angkanya memakai Ta Marbuthah (ثَلَاثَةُ ... عَشَرَةُ) dan bendanya wajib JAMAK KASRAH!",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 19",
+                        lines: [
+                            { tag: "1", words: [{ a: "كَمْ طَالِبًا", t: "Kam thāliban", i: "Berapa siswa (lk.)", n: "Istifham + Tamyiz", m: "" }, { a: "جَدِيدًا", t: "jadīdan", i: "yang baru", n: "Na'at Manshub", m: "" }, { a: "فِي فَصْلِكَ؟", t: "fī fashlika?", i: "di kelasmu?", n: "", m: "" }] },
+                            { tag: "2", words: [{ a: "فِيهِ", t: "Fīhi", i: "Di dalamnya", n: "Jar + Dhamir", m: "" }, { a: "عَشَرَةُ", t: "'asyaratu", i: "sepuluh", n: "Adad (Pakai ة karena طُلَّاب mudzakkar)", m: "Mudhaf tanpa tanwin" }, { a: "طُلَّابٍ", t: "thullābin", i: "siswa", n: "Ma'dud (Jamak + Majrur Kasrah)", m: "Mudhaf Ilaih" }, { a: "جُدُدٍ.", t: "jududin.", i: "yang baru.", n: "Na'at Majrur", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Rumus Berhitung 3–10 (Benda Mudzakkar)", desc: "Jika bentuk tunggal bendanya MUDZAKKAR (seperti قَلَمٌ), maka:\n1) Angka 3–10 wajib memakai Ta Marbuthah tanpa tanwin: ثَلَاثَةُ، أَرْبَعَةُ، خَمْسَةُ، سِتَّةُ، سَبْعَةُ، ثَمَانِيَةُ، تِسْعَةُ، عَشَرَةُ.\n2) Bendanya wajib JAMAK dan berharakat KASRAH TANWIN.", exampleArab: "ثَلَاثَةُ كُتُبٍ — أَرْبَعَةُ أَقْلَامٍ — خَمْسَةُ رِجَالٍ", exampleIndo: "3 buku — 4 pena — 5 laki-laki" }
+                ],
+                vocab: [
+                    { a: "ثَلَاثَةُ", t: "Tsalātsatu", i: "Tiga (untuk lk.)", m: "Adad Mudzakkar" }, { a: "أَرْبَعَةُ", t: "Arba'atu", i: "Empat (untuk lk.)", m: "Adad Mudzakkar" },
+                    { a: "خَمْسَةُ", t: "Khamsatu", i: "Lima (untuk lk.)", m: "Adad Mudzakkar" }, { a: "سِتَّةُ", t: "Sittatu", i: "Enam (untuk lk.)", m: "Adad Mudzakkar" },
+                    { a: "سَبْعَةُ", t: "Sab'atu", i: "Tujuh (untuk lk.)", m: "Adad Mudzakkar" }, { a: "ثَمَانِيَةُ", t: "Tsamāniyatu", i: "Delapan (untuk lk.)", m: "Adad Mudzakkar" },
+                    { a: "تِسْعَةُ", t: "Tis'atu", i: "Sembilan (untuk lk.)", m: "Adad Mudzakkar" }, { a: "عَشَرَةُ", t: "'Asyaratu", i: "Sepuluh (untuk lk.)", m: "Adad Mudzakkar" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — 'Adad & Ma'dud Mudzakkar",
+                        instArab: "عُدَّ مِنَ الثَّلَاثَةِ إِلَى الْعَشَرَةِ وَاجْعَلْ كُلًّا مِنَ الْكَلِمَاتِ الْآتِيَةِ مَعْدُودًا لَهَا",
+                        instWords: [{ a: "عُدَّ", i: "Hitunglah" }, { a: "مِنَ الثَّلَاثَةِ إِلَى الْعَشَرَةِ", i: "dari 3 sampai 10" }, { a: "مَعْدُودًا لَهَا", i: "sebagai benda yang dihitung" }],
+                        questions: [
+                            { promptArab: "Bagaimana penulisan yang benar untuk '7 buah pintu' (بَابٌ = Mudzakkar)?", promptIndo: "Pilih pasangan Adad & Ma'dud yang benar:", options: ["سَبْعَةُ أَبْوَابٍ", "سَبْعُ أَبْوَابٍ", "سَبْعَةُ بَابٍ", "سَبْعَةٌ أَبْوَابٌ"], correct: 0, explain: "بَابٌ Mudzakkar, sehingga angkanya memakai ة (سَبْعَةُ) dan bendanya jamak kasrah (أَبْوَابٍ)." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 20 ---
+            {
+                uid: "20", label: "Dars 20", arabTitle: "اَلدَّرْسُ الْعِشْرُونَ",
+                meta: "'Adad & Ma'dud (3–10) Muannats",
+                titleIndo: "Dars 20: Bilangan 3–10 untuk Benda Muannats",
+                summary: "Kebalikan dari Dars 19: Jika benda yang dihitung berjenis Muannats (طَالِبَاتٍ، سَيَّارَاتٍ), maka angkanya (3–10) TANPA Ta Marbuthah (ثَلَاثُ، أَرْبَعُ، خَمْسُ...).",
+                sections: [
+                    {
+                        title: "Hiwar Utama Kitab — Dars 20",
+                        lines: [
+                            { tag: "1", words: [{ a: "كَمْ بِنْتًا", t: "Kam bintan", i: "Berapa anak perempuan", n: "Istifham + Tamyiz", m: "" }, { a: "لَكِ", t: "laki", i: "kamu (pr.) punya", n: "Jar + كِ", m: "" }, { a: "يَا لَيْلَى؟", t: "yā Lailā?", i: "wahai Laila?", n: "Munada", m: "" }] },
+                            { tag: "2", words: [{ a: "لِي", t: "Lī", i: "Saya punya", n: "", m: "" }, { a: "ثَلَاثُ", t: "tsalātsu", i: "tiga", n: "Adad (TANPA ة karena بَنَات muannats)", m: "" }, { a: "بَنَاتٍ", t: "banātin", i: "anak perempuan", n: "Ma'dud (Jamak Majrur)", m: "" }, { a: "وَأَرْبَعَةُ", t: "wa arba'atu", i: "dan empat", n: "Adad (Pakai ة karena أَبْنَاء mudzakkar)", m: "" }, { a: "أَبْنَاءٍ.", t: "abnā'in.", i: "anak laki-laki.", n: "Ma'dud (Jamak Majrur)", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Perbandingan Angka 3–10 Mudzakkar vs Muannats", desc: "• Benda Mudzakkar ➔ Angka ada ة: خَمْسَةُ طُلَّابٍ (5 siswa)\n• Benda Muannats ➔ Angka TANPA ة: خَمْسُ طَالِبَاتٍ (5 siswi)\nCatatan: Pada angka 10 muannats (عَشْرُ), huruf Syin disukun!", exampleArab: "ثَلَاثُ سَيَّارَاتٍ — سَبْعُ سَاعَاتٍ — عَشْرُ غُرَفٍ", exampleIndo: "3 mobil — 7 jam — 10 kamar" }
+                ],
+                vocab: [
+                    { a: "ثَلَاثُ", t: "Tsalātsu", i: "Tiga (untuk pr.)", m: "Adad Muannats" }, { a: "أَرْبَعُ", t: "Arba'u", i: "Empat (untuk pr.)", m: "Adad Muannats" },
+                    { a: "خَمْسُ", t: "Khamsu", i: "Lima (untuk pr.)", m: "Adad Muannats" }, { a: "عَشْرُ", t: "'Asyru", i: "Sepuluh (untuk pr.)", m: "Syin sukun" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — 'Adad & Ma'dud Muannats",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ", i: "beserta harakat akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "Bagaimana penulisan yang benar untuk '6 orang siswi' (طَالِبَةٌ = Muannats)?", promptIndo: "Pilih pasangan Adad & Ma'dud yang benar:", options: ["سِتُّ طَالِبَاتٍ", "سِتَّةُ طَالِبَاتٍ", "سِتُّ طَالِبَةٍ", "سِتٌّ طَالِبَاتٌ"], correct: 0, explain: "طَالِبَاتٍ Muannats, maka angkanya tanpa ة dan tanpa tanwin: سِتُّ طَالِبَاتٍ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 21 ---
+            {
+                uid: "21", label: "Dars 21", arabTitle: "اَلدَّرْسُ الْحَادِي وَالْعِشْرُونَ",
+                meta: "Bacaan Komprehensif: Sekolahku (مَدْرَسَتِي)",
+                titleIndo: "Dars 21: Bacaan Komprehensif Sekolahku (مَدْرَسَتِي)",
+                summary: "Mengaplikasikan seluruh kaidah Dars 1–20 dalam teks bacaan panjang tentang sekolah, pintu-pintu, kelas, dan perpustakaan.",
+                sections: [
+                    {
+                        title: "Teks Bacaan Kitab — Dars 21 (مَدْرَسَتِي)",
+                        lines: [
+                            { tag: "Paragraf 1", words: [{ a: "هَـٰذِهِ مَدْرَسَتِي.", t: "Hādzihi madrasatī.", i: "Ini sekolahku.", n: "", m: "" }, { a: "هِيَ قَرِيبَةٌ", t: "Hiya qarībatun", i: "Ia dekat", n: "", m: "" }, { a: "مِنَ الْمَسْجِدِ.", t: "minal-masjidi.", i: "dari masjid.", n: "Jar + Majrur", m: "" }, { a: "لَهَا", t: "Lahā", i: "Ia memiliki", n: "Jar + هَا", m: "" }, { a: "ثَلَاثَةُ أَبْوَابٍ.", t: "tsalātsatu abwābin.", i: "tiga buah pintu.", n: "Adad + Ma'dud", m: "" }] },
+                            { tag: "Paragraf 2", words: [{ a: "فِي مَدْرَسَتِنَا", t: "Fī madrasatinā", i: "Di sekolah kami", n: "", m: "" }, { a: "فُصُولٌ كَثِيرَةٌ.", t: "fushūlun katsīratun.", i: "ada banyak kelas.", n: "Jamak Tak Berakal", m: "" }, { a: "فِي كُلِّ فَصْلٍ", t: "Fī kulli fashlin", i: "Di setiap kelas", n: "Jar + Mudhaf + Mudhaf Ilaih", m: "" }, { a: "سَبُّورَةٌ كَبِيرَةٌ.", t: "sabbūratun kabīratun.", i: "ada papan tulis besar.", n: "", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Penggunaan كُلُّ (Setiap / Semua)", desc: "Kata كُلُّ selalu berfungsi sebagai Mudhaf sehingga kata benda setelahnya berharakat Kasrah: فِي كُلِّ فَصْلٍ (di setiap kelas).", exampleArab: "كُلُّ طَالِبٍ مُجْتَهِدٌ.", exampleIndo: "Setiap pelajar itu rajin." }
+                ],
+                vocab: [
+                    { a: "كُلُّ", t: "Kullu", i: "Setiap / Semua", m: "Mudhaf" }, { a: "سَبُّورَةٌ", t: "Sabbūratun", i: "Papan tulis", m: "Jamak: سَبُّورَاتٌ" },
+                    { a: "لَوْنٌ", t: "Launun", i: "Warna", m: "Jamak: أَلْوَانٌ" }, { a: "مُخْتَبَرٌ", t: "Mukhtabarun", i: "Laboratorium", m: "Jamak: مُخْتَبَرَاتٌ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Pemahaman Teks مَدْرَسَتِي",
+                        instArab: "أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ",
+                        instWords: [{ a: "أَجِبْ", i: "Jawablah" }, { a: "عَنِ الْأَسْئِلَةِ الْآتِيَةِ", i: "pertanyaan-pertanyaan berikut" }],
+                        questions: [
+                            { promptArab: "كَمْ بَابًا لِلْمَدْرَسَةِ؟ (Sesuai teks Dars 21)", promptIndo: "Berapa pintu yang dimiliki sekolah tersebut?", options: ["لَهَا ثَلَاثَةُ أَبْوَابٍ.", "لَهَا ثَلَاثُ أَبْوَابٍ.", "لَهَا أَرْبَعَةُ أَبْوَابٍ.", "لَهَا بَابَانِ."], correct: 0, explain: "Dalam teks disebutkan: لَهَا ثَلَاثَةُ أَبْوَابٍ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 22 ---
+            {
+                uid: "22", label: "Dars 22", arabTitle: "اَلدَّرْسُ الثَّانِي وَالْعِشْرُونَ",
+                meta: "Mamnu' minash-Sharf (Pantang Tanwin & Kasrah)",
+                titleIndo: "Dars 22: Isim Mamnu' minash-Sharf (Kata Benda Dilarang Bertanwin)",
+                summary: "Menguasai kaidah Mamnu' minash-Sharf: kelompok kata benda yang tidak bertanwin dan tanda Majrur-nya menggunakan FATHAH (seperti زَيْنَبَ، مَسَاجِدَ، أَحْمَرَ، لَنْدَنَ).",
+                sections: [
+                    {
+                        title: "Teks Utama Kitab — Dars 22",
+                        lines: [
+                            { tag: "1", words: [{ a: "هَـٰذَا", t: "Hādzā", i: "Ini", n: "", m: "" }, { a: "كِتَابُ", t: "kitābu", i: "buku", n: "Mudhaf", m: "" }, { a: "زَيْنَبَ.", t: "Zainaba.", i: "milik Zainab.", n: "Mudhaf Ilaih (Majrur Fathah!)", m: "Mamnu' minash-Sharf" }] },
+                            { tag: "2", words: [{ a: "ذَهَبَ", t: "Dzahaba", i: "Telah pergi", n: "Fi'il Madhi", m: "" }, { a: "وِلْيَمُ", t: "Wilyamu", i: "William", n: "Fa'il (Tanpa tanwin)", m: "Nama asing ('Ajam)" }, { a: "إِلَى", t: "ilā", i: "ke", n: "Harf Jar", m: "" }, { a: "لَنْدَنَ.", t: "Landana.", i: "London.", n: "Majrur Fathah!", m: "Nama kota asing" }] },
+                            { tag: "3", words: [{ a: "فِي بَلَدِنَا", t: "Fī baladinā", i: "Di negeri kami", n: "", m: "" }, { a: "مَسَاجِدُ", t: "masājidu", i: "masjid-masjid", n: "Tanpa tanwin (Wazan مَفَاعِلُ)", m: "" }, { a: "كَثِيرَةٌ.", t: "katsīratun.", i: "yang banyak.", n: "Na'at", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Kelompok Kata Mamnu' minash-Sharf (Dilarang Tanwin & Kasrah)", desc: "Kelompok kata ini TIDAK bertanwin dan dikasrahkan dengan FATHAH saat didahului huruf Jar / jadi Mudhaf Ilaih:\n1) Semua nama perempuan (فَاطِمَةُ ➔ لِفَاطِمَةَ)\n2) Nama laki-laki berakhiran ة (حَمْزَةُ ➔ لِحَمْزَةَ)\n3) Nama orang/kota non-Arab (إِبْرَاهِيمُ، بَارِيسُ)\n4) Jamak wazan مَفَاعِلُ (مَسَاجِدُ، مَدَارِسُ، فَنَادِقُ)\n5) Warna wazan أَفْعَلُ (أَحْمَرُ، أَبْيَضُ، أَسْوَدُ)", exampleArab: "صَلَّيْتُ فِي مَسَاجِدَ كَثِيرَةٍ.", exampleIndo: "Saya shalat di banyak masjid (مَسَاجِدَ berharakat fathah!)." }
+                ],
+                vocab: [
+                    { a: "مَسَاجِدُ", t: "Masājidu", i: "Masjid-masjid", m: "Wazan مَفَاعِلُ" }, { a: "مَدَارِسُ", t: "Madārisu", i: "Sekolah-sekolah", m: "Wazan مَفَاعِلُ" },
+                    { a: "أَحْمَرُ", t: "Ahmaru", i: "Merah", m: "Wazan أَفْعَلُ" }, { a: "أَبْيَضُ", t: "Abyadhu", i: "Putih", m: "Wazan أَفْعَلُ" },
+                    { a: "أَسْوَدُ", t: "Aswadu", i: "Hitam", m: "Wazan أَفْعَلُ" }, { a: "أَخْضَرُ", t: "Akhdharu", i: "Hijau", m: "Wazan أَفْعَلُ" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ — Mamnu' minash-Sharf",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ", i: "beserta harakat akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "ذَهَبَ أَحْمَدُ إِلَى ....... (بَارِيسُ)", promptIndo: "Ahmad telah pergi ke Paris (nama kota asing):", options: ["بَارِيسَ", "بَارِيسِ", "بَارِيسٍ", "بَارِيسُ"], correct: 0, explain: "بَارِيسُ adalah Mamnu' minash-Sharf sehingga saat Majrur setelah إِلَى berharakat Fathah: بَارِيسَ." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DARS 23 ---
+            {
+                uid: "23", label: "Dars 23", arabTitle: "اَلدَّرْسُ الثَّالِثُ وَالْعِشْرُونَ",
+                meta: "Ujian Akhir & Rangkuman Jilid 1",
+                titleIndo: "Dars 23: Pendalaman Mamnu' minash-Sharf & Khatimah Jilid 1",
+                summary: "Pelajaran penutup Durusul Lughah al-Arabiyyah Jilid 1 yang merangkum seluruh struktur kalimat nominal, kata ganti, bilangan, dan Mamnu' minash-Sharf.",
+                sections: [
+                    {
+                        title: "Hiwar Penutup Kitab — Dars 23",
+                        lines: [
+                            { tag: "Dialog", words: [{ a: "مِنْ أَيْنَ", t: "Min aina", i: "Dari mana", n: "Jar + Istifham", m: "" }, { a: "أَنْتَ يَا أَخِي؟", t: "anta yā akhī?", i: "kamu wahai saudaraku?", n: "Dhamir + Munada", m: "" }, { a: "أَنَا مِنَ الْهِنْدِ", t: "Anā minal-Hindi", i: "Saya dari India", n: "Jar + Majrur", m: "" }, { a: "وَلِي", t: "wa lī", i: "dan saya punya", n: "", m: "" }, { a: "خَمْسَةُ إِخْوَةٍ", t: "khamsatu ikhwatin", i: "lima saudara laki-laki", n: "Adad + Ma'dud Mudzakkar", m: "" }, { a: "وَأَرْبَعُ أَخَوَاتٍ.", t: "wa arba'u akhawātin.", i: "dan empat saudari perempuan.", n: "Adad + Ma'dud Muannats", m: "" }] }
+                        ]
+                    }
+                ],
+                kaidah: [
+                    { title: "1. Pengecualian Mamnu' minash-Sharf", desc: "Apabila kata Mamnu' minash-Sharf diberi awalan الْ atau menjadi Mudhaf, maka tanda kasrahnya kembali normal: فِي مَسَاجِدَ ➔ فِي الْمَسَاجِدِ (kasrah kembali).", exampleArab: "صَلَّيْتُ فِي الْمَسَاجِدِ الْكَبِيرَةِ.", exampleIndo: "Saya shalat di masjid-masjid yang besar itu." }
+                ],
+                vocab: [
+                    { a: "إِخْوَةٌ", t: "Ikhwatun", i: "Saudara-saudara (lk.)", m: "Mufrad: أَخٌ" }, { a: "أَخَوَاتٌ", t: "Akhawātun", i: "Saudari-saudari (pr.)", m: "Mufrad: أُخْتٌ" },
+                    { a: "نَعْجَةٌ", t: "Na'jatun", i: "Domba betina", m: "Jamak: نِعَاجٌ" }, { a: "اَلْحَمْدُ لِلّٰهِ", t: "Al-hamdu lillāhi", i: "Segala puji bagi Allah", m: "Ungkapan Syukur" }
+                ],
+                tamrinat: [
+                    {
+                        num: "تَمْرِينٌ خِتَامِيٌّ — Ujian Akhir Jilid 1",
+                        instArab: "اِقْرَأْ وَاكْتُبْ مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ",
+                        instWords: [{ a: "اِقْرَأْ وَاكْتُبْ", i: "Bacalah dan tulislah" }, { a: "مَعَ ضَبْطِ أَوَاخِرِ الْكَلِمَاتِ", i: "beserta harakat akhir kata-katanya" }],
+                        questions: [
+                            { promptArab: "سَلَّمْتُ عَلَى ....... فِي الْجَامِعَةِ. (إِبْرَاهِيمُ)", promptIndo: "Saya memberi salam kepada Ibrahim di universitas:", options: ["إِبْرَاهِيمَ", "إِبْرَاهِيمِ", "إِبْرَاهِيمٍ", "إِبْرَاهِيمُ"], correct: 0, explain: "إِبْرَاهِيمُ adalah nama asing (Mamnu' minash-Sharf), majrur dengan Fathah: إِبْرَاهِيمَ." },
+                            { promptArab: "صَلَّيْتُ فِي ....... الْمَدِينَةِ. (مَسَاجِدُ)", promptIndo: "Saya shalat di masjid-masjid kota itu (مَسَاجِدُ menjadi Mudhaf):", options: ["مَسَاجِدِ", "مَسَاجِدَ", "مَسَاجِدٍ", "مَسَاجِدُ"], correct: 0, explain: "Karena disandarkan (menjadi Mudhaf kepada الْمَدِينَةِ), maka tanda kasrahnya kembali normal: فِي مَسَاجِدِ الْمَدِينَةِ." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. STATE & CORE APPLICATION LOGIC
+        // =========================================================================
+        let currentIndex = 0; // Index pada ALL_LESSONS (0 .. 26)
+        let globalMode = 'lessons'; // 'lessons' | 'decoder' | 'vocabbank'
+        let activeSubTab = 'matan'; // 'matan' | 'kaidah' | 'tamrinat' | 'mufradat'
+        let showHarakat = true;
+        let showTranslation = true;
+        let flashcardBlindMode = false;
+        let completedUids = JSON.parse(localStorage.getItem('dl1_full_completed') || '[]');
+        let currentWordSpeech = "";
+        let darsScore = 0;
+        let darsTotalQ = 0;
+
+        // Hapus harakat vokal/tasykil untuk latihan baca Arab gundul
+        function stripHarakat(text) {
+            if (!text) return "";
+            return text.replace(/[\u064B-\u065F\u0670]/g, "");
+        }
+
+        function formatArab(text) {
+            return showHarakat ? text : stripHarakat(text);
+        }
+
+        // Audio Pelafalan Arab via Web Speech API
+        function speakArabic(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const clean = text.replace(/[|←→()✓✗]/g, '');
+            const utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = 'ar-SA';
+            utter.rate = 0.85;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function speakCurrentWord() {
+            if (currentWordSpeech) speakArabic(currentWordSpeech);
+        }
+
+        function speakFullDars() {
+            const lesson = ALL_LESSONS[currentIndex];
+            if (!lesson) return;
+            const fullText = lesson.sections.map(s =>
+                s.lines.map(l => l.words.map(w => w.a).join(" ")).join(" . ")
+            ).join(" . ");
+            speakArabic(fullText);
+        }
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            populateVocabBankFilter();
+            renderDarsStrip();
+            updateProgressBadge();
+            renderDecoder();
+            renderVocabBank();
+            loadLesson(0);
+        }
+
+        // Render Strip Navigasi 23 Dars (27 unit termasuk 4A, 9A/9B, 13A/13B/13C)
+        function renderDarsStrip() {
+            const strip = document.getElementById('darsStripWrapper');
+            strip.innerHTML = ALL_LESSONS.map((lesson, idx) => {
+                const isDone = completedUids.includes(lesson.uid);
+                const isActive = idx === currentIndex;
+                let cls = "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 ";
+                if (isActive) {
+                    cls += "bg-amber-400 text-emerald-950 shadow-2xs";
+                } else {
+                    cls += "bg-emerald-900/80 text-emerald-100 hover:bg-emerald-800 border border-emerald-800";
+                }
+                return `
+                    <button onclick="loadLesson(${idx})" id="strip-btn-${idx}" class="${cls}">
+                        ${isDone ? '<i data-lucide="check-circle" class="w-3 h-3 text-emerald-700"></i>' : ''}
+                        <span>${lesson.label}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function navigateDars(delta) {
+            const nextIdx = currentIndex + delta;
+            if (nextIdx >= 0 && nextIdx < ALL_LESSONS.length) {
+                loadLesson(nextIdx);
+            }
+        }
+
+        function loadLesson(idx) {
+            currentIndex = idx;
+            const lesson = ALL_LESSONS[idx];
+            if (!lesson) return;
+
+            closeWordInspector();
+            renderDarsStrip();
+
+            // Auto-scroll strip ke tombol aktif
+            const activeBtn = document.getElementById(`strip-btn-${idx}`);
+            if (activeBtn) {
+                activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            // Update tombol Prev / Next
+            document.getElementById('btnPrevDars').disabled = idx === 0;
+            document.getElementById('btnNextDars').disabled = idx === ALL_LESSONS.length - 1;
+            updateCompleteButton();
+
+            // Update Header Dars
+            document.getElementById('darsArabBadge').textContent = formatArab(lesson.arabTitle);
+            document.getElementById('darsMetaBadge').textContent = lesson.meta;
+            document.getElementById('darsTitleIndo').textContent = lesson.titleIndo;
+            document.getElementById('darsSummary').textContent = lesson.summary;
+
+            // 1. Render Tab 1: Teks Bacaan & Hiwar
+            const matanEl = document.getElementById('matanContainer');
+            matanEl.innerHTML = lesson.sections.map(sec => {
+                const linesHtml = sec.lines.map(line => {
+                    const wordsHtml = line.words.map(w => {
+                        const safe = encodeURIComponent(JSON.stringify(w));
+                        return `<span onclick="inspectWord('${safe}', this)" class="arabic-word text-xl sm:text-2xl font-bold text-slate-900">${formatArab(w.a)}</span>`;
+                    }).join(' ');
+
+                    const lineIndo = line.words.map(w => w.i).join(' ');
+                    const fullArab = line.words.map(w => w.a).join(' ').replace(/'/g, "\\'");
+
+                    return `
+                        <div class="p-3.5 rounded-xl bg-cream-50 border border-cream-200 hover:border-emerald-400 transition">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900">${line.tag}</span>
+                                <button onclick="speakArabic('${fullArab}')" class="text-slate-400 hover:text-emerald-700 p-1 rounded-lg transition" title="Putar suara kalimat">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="arabic-text text-right my-0.5">${wordsHtml}</div>
+                            <p class="sentence-translation ${showTranslation ? '' : 'hidden'} text-xs sm:text-sm text-slate-600 border-t border-cream-200/80 pt-1.5 mt-1.5">${lineIndo}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-200 shadow-2xs">
+                        <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 border-b border-cream-100 pb-2.5 mb-3.5 flex items-center gap-2">
+                            <i data-lucide="scroll-text" class="w-4 h-4 text-emerald-700"></i>
+                            <span>${sec.title}</span>
+                        </h3>
+                        <div class="space-y-3">${linesHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. Render Tab 2: Kaidah Nahwu & Sharaf
+            const kaidahEl = document.getElementById('kaidahContainer');
+            kaidahEl.innerHTML = lesson.kaidah.map(k => `
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-2xs">
+                    <h3 class="font-extrabold text-base sm:text-lg text-emerald-950 mb-2">${k.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed mb-3">${k.desc}</p>
+                    <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-3.5">
+                        <span class="text-[11px] font-bold uppercase text-emerald-800 block mb-1">Contoh Penerapan:</span>
+                        <p class="arabic-text text-xl sm:text-2xl font-bold text-emerald-950 text-right">${formatArab(k.exampleArab)}</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${k.exampleIndo}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Tabel Khusus Qamariyah & Syamsiyah di Dars 3
+            const qsBox = document.getElementById('qsSpecialContainer');
+            if (lesson.uid === "3") {
+                qsBox.classList.remove('hidden');
+                const qHtml = QS_DATA.qamariyah.map(item => `
+                    <div onclick="speakArabic('${item.w}')" class="cursor-pointer flex items-center justify-between px-3 py-2 rounded-lg bg-cream-50 hover:bg-emerald-50 border border-cream-200 text-xs">
+                        <span class="font-bold text-slate-600">${item.i}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="arabic-text text-lg font-bold text-emerald-950">${formatArab(item.w)}</span>
+                            <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-900 font-arabic font-bold flex items-center justify-center">${item.l}</span>
+                        </div>
+                    </div>
+                `).join('');
+                const sHtml = QS_DATA.syamsiyah.map(item => `
+                    <div onclick="speakArabic('${item.w}')" class="cursor-pointer flex items-center justify-between px-3 py-2 rounded-lg bg-amber-50/70 hover:bg-amber-100 border border-amber-200 text-xs">
+                        <span class="font-bold text-slate-600">${item.i}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="arabic-text text-lg font-bold text-amber-950">${formatArab(item.w)}</span>
+                            <span class="w-6 h-6 rounded-md bg-amber-200 text-amber-950 font-arabic font-bold flex items-center justify-center">${item.l}</span>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('qsGridContent').innerHTML = `
+                    <div>
+                        <h4 class="font-bold text-sm text-emerald-900 mb-2">1. اَلْحُرُوفُ الْقَمَرِيَّةُ (14 Huruf Qamariyah)</h4>
+                        <div class="space-y-1.5">${qHtml}</div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-amber-900 mb-2">2. اَلْحُرُوفُ الشَّمْسِيَّةُ (14 Huruf Syamsiyah)</h4>
+                        <div class="space-y-1.5">${sHtml}</div>
+                    </div>
+                `;
+            } else {
+                qsBox.classList.add('hidden');
+            }
+
+            // 3. Render Tab 3: Tamrinat Kitab
+            renderLessonTamrinat(lesson);
+
+            // 4. Render Tab 4: Mufradat Baru
+            renderLessonMufradat(lesson);
+
+            lucide.createIcons();
+        }
+
+        function renderLessonTamrinat(lesson) {
+            darsScore = 0;
+            darsTotalQ = lesson.tamrinat.reduce((sum, t) => sum + t.questions.length, 0);
+            updateDarsScoreDisplay();
+
+            const container = document.getElementById('tamrinatContainer');
+            container.innerHTML = lesson.tamrinat.map((tam, tIdx) => {
+                const instBadges = tam.instWords.map(w => `
+                    <span class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg text-xs">
+                        <span class="arabic-text font-bold text-emerald-950 text-base leading-none">${formatArab(w.a)}</span>
+                        <span class="text-slate-400">=</span>
+                        <span class="font-semibold text-amber-950">${w.i}</span>
+                    </span>
+                `).join('');
+
+                const qHtml = tam.questions.map((q, qIdx) => {
+                    const qKey = `${lesson.uid}-${tIdx}-${qIdx}`;
+                    const optsHtml = q.options.map((opt, oIdx) => `
+                        <button onclick="checkTamrinAnswer('${qKey}', ${oIdx}, ${q.correct})"
+                            class="opt-${qKey} w-full text-right flex items-center justify-between gap-2 p-3.5 rounded-xl border-2 border-cream-200 hover:border-emerald-500 bg-cream-50 hover:bg-white transition font-semibold text-slate-800">
+                            <span class="text-xs font-extrabold text-slate-400 bg-white px-2 py-0.5 rounded-md border border-slate-200 shrink-0">${String.fromCharCode(65 + oIdx)}</span>
+                            <span class="arabic-text text-lg sm:text-xl font-bold text-right">${formatArab(opt)}</span>
+                        </button>
+                    `).join('');
+
+                    return `
+                        <div class="pt-4 border-t border-cream-100 first:pt-0 first:border-t-0">
+                            <p class="arabic-text text-lg sm:text-xl font-bold text-slate-900 text-right mb-1">${formatArab(q.promptArab)}</p>
+                            <p class="text-xs sm:text-sm text-slate-600 mb-3">${q.promptIndo}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+                            <div id="fb-${qKey}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-2xs">
+                        <div class="bg-emerald-950 text-white rounded-xl p-4 mb-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-amber-300">${tam.num}</span>
+                                <button onclick="speakArabic('${tam.instArab}')" class="text-xs font-bold bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
+                                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                    <span>Dengar Perintah</span>
+                                </button>
+                            </div>
+                            <p class="arabic-text text-xl sm:text-2xl font-bold text-right my-1">${formatArab(tam.instArab)}</p>
+                            <div class="mt-2.5 pt-2.5 border-t border-emerald-800 flex flex-wrap gap-1.5">${instBadges}</div>
+                        </div>
+                        <div class="space-y-5">${qHtml}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkTamrinAnswer(qKey, selectedIdx, correctIdx) {
+            const buttons = document.querySelectorAll(`.opt-${qKey}`);
+            if (buttons[0].disabled) return;
+
+            buttons.forEach((b, idx) => {
+                b.disabled = true;
+                b.classList.remove('hover:border-emerald-500', 'hover:bg-white');
+                if (idx === correctIdx) {
+                    b.classList.remove('border-cream-200', 'bg-cream-50');
+                    b.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-950');
+                } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
+                    b.classList.remove('border-cream-200', 'bg-cream-50');
+                    b.classList.add('border-red-500', 'bg-red-50', 'text-red-950');
+                }
+            });
+
+            const [uid, tIdx, qIdx] = qKey.split('-');
+            const lesson = ALL_LESSONS.find(l => l.uid === uid);
+            const qObj = lesson.tamrinat[Number(tIdx)].questions[Number(qIdx)];
+            const fb = document.getElementById(`fb-${qKey}`);
+            fb.classList.remove('hidden');
+
+            if (selectedIdx === correctIdx) {
+                darsScore++;
+                fb.className = "mt-3 p-3.5 rounded-xl text-xs sm:text-sm bg-emerald-100 text-emerald-950 border border-emerald-300";
+                fb.innerHTML = `<strong>أَحْسَنْتَ! (Tepat!)</strong> — ${qObj.explain}`;
+            } else {
+                fb.className = "mt-3 p-3.5 rounded-xl text-xs sm:text-sm bg-red-50 text-red-950 border border-red-200";
+                fb.innerHTML = `<strong>Kurang tepat.</strong> — ${qObj.explain}`;
+            }
+            updateDarsScoreDisplay();
+        }
+
+        function updateDarsScoreDisplay() {
+            document.getElementById('darsScoreText').textContent = `${darsScore} / ${darsTotalQ}`;
+        }
+
+        function resetCurrentTamrinat() {
+            renderLessonTamrinat(ALL_LESSONS[currentIndex]);
+            lucide.createIcons();
+        }
+
+        function renderLessonMufradat(lesson) {
+            const grid = document.getElementById('mufradatGrid');
+            grid.innerHTML = lesson.vocab.map((v, vIdx) => {
+                const wObj = { a: v.a, t: v.t, i: v.i, n: `Mufradat ${lesson.label}`, m: v.m };
+                const safe = encodeURIComponent(JSON.stringify(wObj));
+                return `
+                    <div onclick="handleMufradatClick('${safe}', 'muf-meaning-${vIdx}')"
+                        class="cursor-pointer bg-cream-50 hover:bg-emerald-50 border border-cream-200 hover:border-emerald-400 rounded-xl p-3.5 text-center transition shadow-2xs">
+                        <div class="arabic-text text-xl sm:text-2xl font-bold text-emerald-950 mb-1">${formatArab(v.a)}</div>
+                        <div id="muf-meaning-${vIdx}" class="${flashcardBlindMode ? 'blur-xs select-none' : ''} transition">
+                            <div class="text-xs font-extrabold text-slate-800">${v.i}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${v.m}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleMufradatClick(safeData, meaningId) {
+            const mEl = document.getElementById(meaningId);
+            if (mEl && mEl.classList.contains('blur-xs')) {
+                mEl.classList.remove('blur-xs', 'select-none');
+            }
+            inspectWord(safeData, null);
+        }
+
+        function toggleFlashcardMode() {
+            flashcardBlindMode = !flashcardBlindMode;
+            document.getElementById('labelFlashcard').textContent = flashcardBlindMode ? "Mode Uji Hafalan: ON" : "Mode Uji Hafalan: OFF";
+            renderLessonMufradat(ALL_LESSONS[currentIndex]);
+        }
+
+        // =========================================================================
+        // 5. KAMUS INSTRUKSI SOAL (DECODER) & KAMUS MUFRADAT GLOBAL
+        // =========================================================================
+        function renderDecoder() {
+            const query = (document.getElementById('decoderSearchInput')?.value || "").toLowerCase().trim();
+            const container = document.getElementById('decoderListContainer');
+
+            const filtered = DECODER_DATA.filter(item => {
+                if (!query) return true;
+                return item.indo.toLowerCase().includes(query) ||
+                       item.translit.toLowerCase().includes(query) ||
+                       item.words.some(w => w.i.toLowerCase().includes(query));
+            });
+
+            container.innerHTML = filtered.map(item => {
+                const tokensHtml = item.words.map(w => {
+                    const safe = encodeURIComponent(JSON.stringify(w));
+                    return `
+                        <div onclick="inspectWord('${safe}', this)" class="cursor-pointer bg-cream-50 hover:bg-emerald-50 border border-cream-200 hover:border-emerald-400 rounded-xl p-2.5 transition">
+                            <div class="flex items-center justify-between border-b border-cream-200 pb-1 mb-1">
+                                <span class="arabic-text text-lg sm:text-xl font-bold text-emerald-950">${formatArab(w.a)}</span>
+                                <span class="text-[11px] italic text-slate-500">${w.t}</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-800">${w.i}</div>
+                            <div class="text-[11px] text-emerald-700 mt-0.5">${w.n}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-200 shadow-2xs">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-bold bg-amber-100 text-amber-950 px-2.5 py-0.5 rounded-lg">${item.darsRef}</span>
+                            <button onclick="speakArabic('${item.arab}')" class="text-xs font-bold text-emerald-800 hover:bg-emerald-50 px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <span>Dengar</span>
+                            </button>
+                        </div>
+                        <p class="arabic-text text-xl sm:text-2xl font-bold text-slate-900 text-right">${formatArab(item.arab)}</p>
+                        <p class="text-xs italic text-slate-500">${item.translit}</p>
+                        <p class="text-sm sm:text-base font-extrabold text-emerald-900 mt-1 mb-3">Arti Perintah: "${item.indo}"</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-3 border-t border-slate-100">
+                            ${tokensHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function populateVocabBankFilter() {
+            const sel = document.getElementById('vocabBankDarsFilter');
+            ALL_LESSONS.forEach(l => {
+                const opt = document.createElement('option');
+                opt.value = l.uid;
+                opt.textContent = `${l.label} — ${l.meta}`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderVocabBank() {
+            const q = (document.getElementById('vocabBankSearch')?.value || "").toLowerCase().trim();
+            const darsFilter = document.getElementById('vocabBankDarsFilter')?.value || "all";
+
+            let allVocab = [];
+            ALL_LESSONS.forEach(l => {
+                if (darsFilter !== "all" && l.uid !== darsFilter) return;
+                l.vocab.forEach(v => {
+                    allVocab.push({ ...v, darsLabel: l.label });
+                });
+            });
+
+            const filtered = allVocab.filter(v => {
+                if (!q) return true;
+                return v.i.toLowerCase().includes(q) ||
+                       v.t.toLowerCase().includes(q) ||
+                       v.m.toLowerCase().includes(q);
+            });
+
+            document.getElementById('vocabCountLabel').textContent = `Menampilkan ${filtered.length} kosakata`;
+
+            const grid = document.getElementById('vocabBankGrid');
+            grid.innerHTML = filtered.map(v => {
+                const wObj = { a: v.a, t: v.t, i: v.i, n: `Kosakata ${v.darsLabel}`, m: v.m };
+                const safe = encodeURIComponent(JSON.stringify(wObj));
+                return `
+                    <div onclick="inspectWord('${safe}', this)" class="cursor-pointer bg-white hover:bg-emerald-50 border border-cream-200 hover:border-emerald-400 rounded-xl p-3.5 transition shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-bold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md">${v.darsLabel}</span>
+                                <span class="text-[11px] italic text-slate-400">${v.t}</span>
+                            </div>
+                            <div class="arabic-text text-2xl font-bold text-emerald-950 text-right my-1">${formatArab(v.a)}</div>
+                        </div>
+                        <div class="border-t border-cream-100 pt-1.5 mt-1">
+                            <div class="text-xs font-extrabold text-slate-800">${v.i}</div>
+                            <div class="text-[11px] text-slate-500">${v.m}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. PENCARIAN CEPAT, SWITCHERS, TOGGLES & WORD INSPECTOR
+        // =========================================================================
+        function handleGlobalSearch() {
+            const q = document.getElementById('globalSearchInput').value.toLowerCase().trim();
+            const resBox = document.getElementById('quickSearchResults');
+            const resList = document.getElementById('quickSearchList');
+
+            if (!q) {
+                resBox.classList.add('hidden');
+                return;
+            }
+
+            const matches = [];
+            ALL_LESSONS.forEach((l, idx) => {
+                if (l.titleIndo.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q) || l.label.toLowerCase().includes(q)) {
+                    matches.push({ type: "Pelajaran", title: l.titleIndo, sub: l.meta, idx });
+                }
+                l.vocab.forEach(v => {
+                    if (v.i.toLowerCase().includes(q) || v.t.toLowerCase().includes(q)) {
+                        matches.push({ type: l.label, title: `${v.a} — ${v.i}`, sub: v.m, idx });
+                    }
+                });
+            });
+
+            resBox.classList.remove('hidden');
+            if (matches.length === 0) {
+                resList.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Tidak ditemukan hasil untuk "${q}".</p>`;
+                return;
+            }
+
+            resList.innerHTML = matches.slice(0, 9).map(m => `
+                <button onclick="jumpToLesson(${m.idx})" class="text-left p-2.5 rounded-xl bg-cream-50 hover:bg-emerald-50 border border-cream-200 transition">
+                    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">${m.type}</span>
+                    <div class="text-xs font-extrabold text-slate-900 mt-1">${m.title}</div>
+                    <div class="text-[11px] text-slate-500">${m.sub}</div>
+                </button>
+            `).join('');
+        }
+
+        function jumpToLesson(idx) {
+            switchGlobalMode('lessons');
+            loadLesson(idx);
+            clearGlobalSearch();
+        }
+
+        function clearGlobalSearch() {
+            document.getElementById('globalSearchInput').value = "";
+            document.getElementById('quickSearchResults').classList.add('hidden');
+        }
+
+        function switchGlobalMode(mode) {
+            globalMode = mode;
+            closeWordInspector();
+
+            ['lessons', 'decoder', 'vocabbank'].forEach(m => {
+                const ws = document.getElementById(`workspace-${m}`);
+                const btn = document.getElementById(`gmode-${m}`);
+                if (m === mode) {
+                    ws.classList.remove('hidden');
+                    btn.className = "gmode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-amber-400 text-emerald-950 shadow-2xs transition";
+                } else {
+                    ws.classList.add('hidden');
+                    btn.className = "gmode-btn px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 bg-emerald-900 text-emerald-100 hover:bg-emerald-800 border border-emerald-700 transition";
+                }
+            });
+
+            const strip = document.getElementById('darsStripWrapper');
+            if (mode === 'lessons') strip.classList.remove('hidden');
+            else strip.classList.add('hidden');
+        }
+
+        function switchSubTab(tab) {
+            activeSubTab = tab;
+            ['matan', 'kaidah', 'tamrinat', 'mufradat'].forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const btn = document.getElementById(`subtab-${t}`);
+                if (t === tab) {
+                    panel.classList.remove('hidden');
+                    btn.className = "subtab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 bg-emerald-800 text-white shadow-2xs transition";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "subtab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 bg-cream-100 text-slate-700 hover:bg-cream-200 transition";
+                }
+            });
+            closeWordInspector();
+        }
+
+        function toggleHarakat() {
+            showHarakat = !showHarakat;
+            const lbl = document.getElementById('labelHarakat');
+            const ico = document.getElementById('iconHarakat');
+            const btn = document.getElementById('btnToggleHarakat');
+
+            if (showHarakat) {
+                lbl.textContent = "Harakat: ON";
+                btn.classList.remove('bg-amber-400', 'text-emerald-950');
+                btn.classList.add('bg-emerald-900', 'text-white');
+                ico.setAttribute('data-lucide', 'eye');
+            } else {
+                lbl.textContent = "Harakat: OFF";
+                btn.classList.remove('bg-emerald-900', 'text-white');
+                btn.classList.add('bg-amber-400', 'text-emerald-950');
+                ico.setAttribute('data-lucide', 'eye-off');
+            }
+            loadLesson(currentIndex);
+            renderDecoder();
+            renderVocabBank();
+            lucide.createIcons();
+        }
+
+        function toggleTranslation() {
+            showTranslation = !showTranslation;
+            const lbl = document.getElementById('labelTrans');
+            const btn = document.getElementById('btnToggleTrans');
+            lbl.textContent = showTranslation ? "Terjemah: ON" : "Terjemah: OFF";
+            if (showTranslation) {
+                btn.classList.remove('bg-amber-400', 'text-emerald-950');
+                btn.classList.add('bg-emerald-900', 'text-white');
+            } else {
+                btn.classList.remove('bg-emerald-900', 'text-white');
+                btn.classList.add('bg-amber-400', 'text-emerald-950');
+            }
+            document.querySelectorAll('.sentence-translation').forEach(el => {
+                if (showTranslation) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        function inspectWord(encodedData, el) {
+            try {
+                const data = JSON.parse(decodeURIComponent(encodedData));
+                document.querySelectorAll('.arabic-word').forEach(w => w.classList.remove('active-word'));
+                if (el && el.classList.contains('arabic-word')) {
+                    el.classList.add('active-word');
+                }
+                currentWordSpeech = data.a;
+                document.getElementById('inspArab').textContent = data.a;
+                document.getElementById('inspIndo').textContent = data.i;
+                document.getElementById('inspTranslit').textContent = data.t;
+                document.getElementById('inspNahwu').textContent = data.n || "Isim / Kata Dasar";
+                document.getElementById('inspMorph').textContent = data.m || "Bentuk Tunggal";
+
+                document.getElementById('wordInspector').classList.remove('hidden');
+                speakArabic(data.a);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function closeWordInspector() {
+            document.getElementById('wordInspector').classList.add('hidden');
+            document.querySelectorAll('.arabic-word').forEach(w => w.classList.remove('active-word'));
+        }
+
+        function toggleDarsComplete() {
+            const uid = ALL_LESSONS[currentIndex].uid;
+            const idx = completedUids.indexOf(uid);
+            if (idx === -1) completedUids.push(uid);
+            else completedUids.splice(idx, 1);
+
+            localStorage.setItem('dl1_full_completed', JSON.stringify(completedUids));
+            renderDarsStrip();
+            updateCompleteButton();
+            updateProgressBadge();
+        }
+
+        function updateCompleteButton() {
+            const btn = document.getElementById('btnMarkComplete');
+            const isDone = completedUids.includes(ALL_LESSONS[currentIndex].uid);
+            if (isDone) {
+                btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-emerald-800 border-emerald-800 text-white shadow-2xs";
+                btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-amber-300"></i><span>Sudah Paham</span>`;
+            } else {
+                btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-white border-emerald-300 text-emerald-800 hover:bg-emerald-50";
+                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Tandai Paham</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function updateProgressBadge() {
+            document.getElementById('progressBadge').textContent = `${completedUids.length}/${ALL_LESSONS.length}`;
+        }
+
+        window.onload = function() {
+            initApp();
+        };
+    </script>
+</body>
+</html>
